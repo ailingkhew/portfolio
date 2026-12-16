@@ -1008,6 +1008,28 @@ main>#contact{grid-template-columns:minmax(0,37fr) minmax(0,55fr);gap:8%}
 .albumSwitcher{display:flex;align-items:center;gap:3px;padding:3px;border-radius:28px;width:max-content;max-width:100%;background:var(--sheet);border:1px solid var(--edge);box-shadow:var(--edge-light)}
 .albumSwitcher a{border-radius:25px;min-height:40px;padding:5px 14px;font-size:15px;white-space:nowrap}
 .albumSwitcher [aria-current=page]{background:var(--blue);color:var(--paper)}
+/* Hobby links double as the album heading, keeping the photo in view. */
+.hobbies{clear:both;display:flex;gap:clamp(14px,2vw,30px);margin:16px 0 9px;align-items:center}
+.hobbies button{position:relative;color:var(--dim);font:700 clamp(23px,2.4vw,34px)/1.1 Caveat,var(--font);min-width:44px;white-space:nowrap}
+.hobbies button:lang(ja){font:800 clamp(15px,1.55vw,21px)/1.2 var(--font)}
+.hobbies button[aria-pressed=true],.hobbies button:hover{color:var(--blue)}
+.hobbies button[aria-pressed=true]::after{content:"";position:absolute;left:3%;right:3%;bottom:2px;height:3px;border-radius:100%;background:currentColor;transform:rotate(-2deg)}
+#photos.outside #legend h3{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap;margin:0}
+#photos.outside #counter{gap:4px;flex-shrink:0}
+@media(max-width:750px),(max-height:530px){
+ .hobbies{margin:3px 0 4px;gap:clamp(12px,4.5vw,22px)}
+ .hobbies button{font-size:clamp(22px,6.6vw,29px)}
+ .hobbies button:lang(ja){font-size:16px}
+}
+@media(max-height:530px) and (min-width:480px){
+ .hobbies{gap:10px;margin:0}
+ .hobbies button{font-size:21px;min-height:35px}
+ .hobbies button:lang(ja){font-size:14px}
+ #photos.outside .deckControls{gap:8px}
+ #photos.outside #counter{gap:3px}
+ #photos.outside #counter i{width:5px}
+ #photos.outside #counter i.current{width:15px}
+}
 /* Portrait previews fill the same frame. The viewer shows the whole photo. */
 #photos.outside .slide img{object-fit:cover;object-position:center 55%}
 @media(max-width:750px) and (min-height:531px){

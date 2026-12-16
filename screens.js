@@ -183,8 +183,8 @@ function go(focus=true){
    position.activities=0
    renderActivities()
  }
- const outside=location.hash==='#photos/outside'
- changeAlbum(outside)
+ const outside=outsideRoute()
+ changeAlbum(!!outside,false,outside?.[1])
  const next=outside?$('#photos'):activity?$('#activities'):match?$('#projects'):pages.find(s=>s.id===location.hash.slice(1))||hero
  if(!match&&modal.open&&current===next&&next.id==='projects')modal.close()
  if(current!==next){

@@ -127,7 +127,7 @@ function translate(){
  for(const [el,label] of [[theme,t('Dark theme','ダークテーマ')],[$('#close'),t('Close image','画像を閉じる')],[$('#portrait'),t('Enlarge portrait of Khew Ai Ling','きゅう　あい　りんの写真を拡大')],[lever,t('Turn handle to open a project','ハンドルを回してプロジェクトを表示')],[$('nav'),t('Portfolio navigation','サイト内案内')]])el.setAttribute('aria-label',label)
  list()
  paintProfile()
- changeAlbum(location.hash==='#photos/outside',true)
+ changeAlbum(!!outsideRoute(),true)
  renderActivities();updateProgress();coinState()
  if(modal.open)detail()
 }
@@ -239,10 +239,33 @@ window.addEventListener('load',()=>{
 })
 
 // Both albums use the same stack and remember their place independently.
+function outsideRoute(){
+ return /^#photos\/outside(?:\/(makeup|calligraphy|aespa))?$/.exec(location.hash)
+}
 function galleryCards(outside){
  if(outside){
   const date=t('Tokyo Dome · April 2026','東京ドーム · 2026年4月')
+  const brush=t('Calligraphy','書道'),japan=t('Japan','日本')
+  const modeling=t('Makeup modeling','メイクモデル'),malaysia=t('Malaysia','マレーシア')
   return [
+   {file:'makeup-portrait',position:'34%',label:t('The finished look','メイクの仕上がり'),title:modeling,result:malaysia,
+    alt:t('Posing in white gloves with soft pink makeup','淡いピンクのメイクで、白い手袋を頬に添えた一枚'),
+    text:t('When I’m back home, I sometimes model for makeup artists.','マレーシアに帰ると、メイクモデルをすることもあります。')},
+   {file:'makeup-studio',position:'46%',label:t('Behind the scenes','撮影の裏側'),title:modeling,result:malaysia,
+    alt:t('Holding a camera in the studio mirror, wearing a green scarf','緑のスカーフを巻いて、スタジオの鏡の前でカメラを構える私'),
+    text:t('A mirror selfie from the makeup chair, studio lights and all.','メイク台の鏡越しに、スタジオの照明も一緒に写してみました。')},
+   {file:'calligraphy-practice',position:'32%',label:t('Brush practice','筆の練習'),title:brush,result:malaysia,
+    alt:t('Writing with a brush on paper spread across the floor','床に広げた紙に筆で文字を書く私'),
+    text:t('I first picked up a brush in primary school and have practiced calligraphy ever since.','マレーシアで小学生の頃に習い始めた書道を、今も続けています。')},
+   {file:'calligraphy-display',position:'18%',label:t('On display','作品展示'),title:brush,result:malaysia,
+    alt:t('Pointing to a large sheet of calligraphy at a school display','学校の展示で大きな書の作品を指さす私'),
+    text:t('The piece I’m pointing to opens with “渭城朝雨浥輕塵”.','指さしている作品の書き出しは「渭城朝雨浥輕塵」です。')},
+   {file:'calligraphy-japan',position:'37%',label:t('Shodō','日本の書道'),title:brush,result:japan,
+    alt:t('Standing among mounted works of Japanese calligraphy','色とりどりの台紙に飾られた書道作品の前で'),
+    text:t('I also studied shodō, Japanese calligraphy, for three years.','日本の書道も3年間習いました。')},
+   {file:'calligraphy-scroll',position:'54%',label:t('At the exhibition','書道展で'),title:brush,result:japan,
+    alt:t('Standing on the right of a red hanging scroll at a calligraphy exhibition','書道展で赤い掛け軸の右側に立つ私'),
+    text:t('From practice sheets on the floor to a hanging scroll on the wall.','書道展で、赤い掛け軸を挟んで記念撮影をしました。')},
    {file:'aespa-stage',label:t('From my seat','客席から'),title:'aespa',result:date,
     alt:t('Holding my light stick inside Tokyo Dome','東京ドームの客席でペンライトを持つ私'),
     text:t('I’m an aespa fan. Here I am at Tokyo Dome, light stick in hand.','aespaが好きです。ペンライトを手に、東京ドームでライブを楽しみました。')},
@@ -256,9 +279,9 @@ function galleryCards(outside){
   return {id,label,text,result,file,alt,title:work[ja][id].name}
  })
 }
-function changeAlbum(outside,refresh=false){
+function changeAlbum(outside,refresh=false,topic){
  const stack=$('.sleeves'),album=outside?'outside':'work'
- if(!refresh&&stack.dataset.album===album)return
+ if(!refresh&&!topic&&stack.dataset.album===album)return
  stack.dataset.album=album
  $('#photos').classList.toggle('outside',outside)
  $('.albumSwitcher').setAttribute('aria-label',t('Photo albums','アルバム'))
@@ -267,6 +290,14 @@ function changeAlbum(outside,refresh=false){
   else link.removeAttribute('aria-current')
  }
  const cards=galleryCards(outside)
+ const hobbies=$('.hobbies')
+ hobbies.hidden=!outside
+ hobbies.setAttribute('aria-label',t('Hobbies','趣味'))
+ const topics=outside?cards.map(card=>card.file.split('-')[0]):[]
+ if(topic&&topics.includes(topic))albumPosition.outside=topics.indexOf(topic)
+ if(outside)for(const button of hobbies.children){
+  button.onclick=()=>rotate(topics.indexOf(button.dataset.hobby)-albumPosition.outside)
+ }
  const slides=cards.map(card=>{
   const win=document.createElement('button')
   win.className='slide'
@@ -274,6 +305,7 @@ function changeAlbum(outside,refresh=false){
   win.setAttribute('aria-haspopup','dialog')
   win.setAttribute('aria-label',card.title+' · '+card.alt)
   win.innerHTML='<span><i></i>'+card.label+'<b>'+openArrow+'</b></span>'+photo(card.file,card.alt)
+  if(card.position)win.querySelector('img').style.objectPosition='center '+card.position
   win.onclick=()=>outside?view(card.file,card.alt):openProject(card.id,win)
   return win
  })
@@ -283,11 +315,18 @@ function changeAlbum(outside,refresh=false){
   const active=albumPosition[album]=(albumPosition[album]+step+total)%total
   const moveFocus=slides.includes(document.activeElement)
   slides.forEach((win,i)=>{
-   win.dataset.level=(i-active+total)%total
+   const level=(i-active+total)%total
+   win.dataset.level=level
+   win.hidden=level>=3
    win.inert=i!==active
    win.tabIndex=i===active?0:-1
   })
   if(moveFocus)slides[active].focus({preventScroll:true})
+  if(outside){
+   const hobby=topics[active]
+   for(const button of hobbies.children)button.setAttribute('aria-pressed',String(button.dataset.hobby===hobby))
+   if(step&&location.hash!=='#photos/outside/'+hobby)history.replaceState(null,'','#photos/outside/'+hobby)
+  }
   const {title,text,result}=cards[active]
   $('#legend').innerHTML='<h3>'+title+'</h3><p>'+text+'</p><strong>'+result+'</strong>'
   $('#counter').innerHTML=cards.map((_,i)=>'<i class="'+(i===active?'current':'')+'"></i>').join('')
