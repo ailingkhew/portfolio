@@ -19,10 +19,9 @@ function chapters(){
  [bi("Concept · 2026","構想 · 2026"),"Mamoroom · OpenAI Codex Student Builder Fest",bi("I took part in the hackathon and developed the concept for a conversational guide for parents.","ハッカソンに参加し、会話を通じて子育てを支援するナビゲーターを構想しました。")],
  [bi("Special award · 2025","特別賞 · 2025"),bi("AirBrush · iCAN Japan preliminary round","AirBrush · iCAN日本予選"),bi("I helped develop an assistive calligraphy prototype with Team Zenith. We received the Challenge Division Special Award.","Team Zenithで上肢に障害のある方のための書道支援機器の開発に参加し、チャレンジ部門特別賞を受賞しました。"),4]
  ]],
- [bi("Programs & press","プログラム・掲載"),[
+ [bi("Programs","プログラム"),[
  [bi("Selected · 2026.10","選抜 · 2026.10"),"LLMATCH Season 5",bi("I joined the University of Tokyo’s Matsuo-Iwasawa Laboratory program to study large language models and explore their use in lab automation.","東京大学松尾・岩澤研究室のプログラムに選抜され、大規模言語モデルの基礎と応用を学び、研究自動化への活用を検討しています。")],
  ["2026.08–10","Tako · STAPS Summer 2026",bi("During STATION Ai’s student entrepreneurship program, I interviewed small businesses in Toyohashi. Our team reached the final pitch and received the STAPS Special Prize.","STATION Aiの学生起業家育成プログラムで豊橋の中小企業にヒアリングを行い、チームで最終ピッチに進み、STAPS Special Prizeを受賞しました。"),1],
- ["2026.10.15",bi("Higashi Aichi Shimbun","東愛知新聞"),bi("The newspaper featured my experience combining engineering with early work on a business idea.","大学での学びと技術・ビジネス活動、起業準備について取材を受けました。"),"https://higashiaichi.jp/news/detail.php?id=28069",bi("Read the feature","記事を読む")],
  [bi("Startup exchange","起業家交流"),"Tokyo Innovation Base",bi("I listened to pitches by Singaporean startups and spoke directly with the founders about reaching customers.","シンガポールのスタートアップによるピッチを聴き、創業者と顧客への技術の届け方について意見交換しました。")],
  ["2020",bi("Mountain City Map · Ipoh","山城人文地图 · イポー"),bi("I helped create and edit a collection of fifteen essays about the city of Ipoh.","イポーの街を題材にした15編のエッセイ集の制作・編集に参加しました。")]
  ]],
@@ -44,6 +43,7 @@ function chapters(){
  ]],
  [bi("Achievements","受賞・修了・資格"),[
  ["STAPS Summer 2026",bi("STAPS Special Prize","STAPS Special Prize（特別賞）"),bi("Our team won the STAPS Special Prize for Tako at STATION Ai’s final pitch. I interviewed small businesses in Toyohashi and helped develop our product and business plan.","STATION Aiの最終ピッチで、チームで開発したTakoが特別賞を受賞しました。私は豊橋の中小企業にヒアリングを行い、製品と事業計画の策定に携わりました。"),1],
+ [bi("iCAN 2025 · Japan preliminary round","iCAN 2025 · 日本予選"),bi("Challenge Division Special Award","チャレンジ部門特別賞"),bi("Team Zenith received this award for AirBrush. I helped build the calligraphy aid, which uses a wrist sensor and a foot pedal.","Team Zenithの一員として、手首のセンサーと足元のペダルで操作する書道支援機器「AirBrush」の開発に携わり、チームで特別賞を受賞しました。"),4],
  [bi("Semifinalist · May 2026","準決勝進出 · 2026年5月"),bi("Tongali Business Plan Contest 2026","Tongaliビジネスプランコンテスト2026"),bi("I reached the semifinals with Aletheia, an app concept that helps families spot signs of a scam in messages, images and voice notes.","メッセージや画像、音声に潜む詐欺の兆候を家族で確認できるアプリ「Aletheia」を提案し、準決勝に進出しました。"),5],
  [bi("Course completed","集中講義修了"),bi("Large Language Models 1","大規模言語モデル1"),bi("I completed this intensive course offered by the Matsuo-Iwasawa Laboratory at the University of Tokyo.","東京大学の松尾・岩澤研究室が主宰する集中講義「大規模言語モデル1」を修了しました。"),"https://weblab.t.u-tokyo.ac.jp/lecture/course-list/large-language-model/",bi("Course overview","講座概要")],
  [bi("Top 10 finalist","トップ10ファイナリスト"),bi("Kanji AI (幹事AI) · Gemini in Chrome","幹事AI · Gemini in Chrome"),bi("I presented Kanji AI at Google Japan’s Shibuya office. It helps organizers choose a venue for guests with long commutes or early last trains.","Google Japanの渋谷オフィスで「幹事AI」を発表しました。移動時間が最も長い人や終電が早い人に配慮し、幹事の会場選びを支援します。"),"https://lnkd.in/p/gY5ApZKH",bi("My LinkedIn post","LinkedInの投稿")],
@@ -51,6 +51,14 @@ function chapters(){
  ["2024","JLPT N1",bi("Passed the Japanese-Language Proficiency Test at N1 level.","日本語能力試験N1に合格。")],
  ["2020","INTEC Academic Excellence Award",bi("Awarded during my preparatory studies for university in Japan.","日本留学準備課程で受賞しました。")],
  ["2019",bi("Malaysian SPM awards","マレーシア中等教育修了資格試験（SPM）"),bi("My school recognized my science and overall results in the SPM examinations.","理科および総合成績で最優秀賞を受賞しました。"),"https://pubhtml5.com/mwvt/tsut/2020/38",bi("School yearbook · p. 38","校刊 · 38ページ")],
+ ]],
+ [bi("Press","メディア掲載"),[
+ ["2026.10.15",bi("Higashi Aichi Shimbun · Student Profiles, Vol. 24","東愛知新聞「籔内龍介の学生紹介ファイル」第24回"),
+  bi("I talked about my first idea contest at Suzuka College and the challenge of interviewing manufacturers while building Tako, our team’s AI tool for factories.","高専で初めて参加したアイデアコンテストや、製造業向けのAIツール「Tako」をチームで開発する中で、企業へのヒアリングに苦労した経験をお話ししました。"),
+  "https://higashiaichi.jp/news/detail.php?id=28069",bi("Read the interview (Japanese)","インタビューを読む"),
+  {title:bi("Hi-Okoshi","火-Okoshi"),date:"2026.10.20",
+   text:bi("Hi-Okoshi shared my interview in its student series. The program connects students with entrepreneurs, local businesses and governments to develop projects that address community needs.","火-Okoshiのサイトでもインタビューが紹介されました。火-Okoshiは、学生が起業家の助言を受け、地域の企業や自治体とともに地域課題に取り組む実践型プログラムです。"),
+   url:"https://www.hiokoshi.jp/news/p50fvym17w1r",label:bi("Hi-Okoshi announcement","火-Okoshiの掲載記事を読む")}]
  ]]
  ]
 }

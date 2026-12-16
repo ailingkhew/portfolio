@@ -1,6 +1,6 @@
 // Navigation uses plain hash links so the current chapter can be opened directly.
 const pages = [...document.querySelectorAll('main>section')]
-const position = {projects:0,activities:0,about:0,details:0}
+const position = {projects:0,activities:0,details:0}
 let current,scheduled=0,lastCategory=0,lastChapter=0
 const labels = (en,jp)=>document.documentElement.lang==='ja'?jp:en
 const chapterMenu=document.createElement('select')
@@ -16,40 +16,51 @@ function pager(section){
  return box
 }
 const decks={}
-for(const key of ['projects','activities','about','details'])decks[key]=pager($('#'+key))
+for(const key of ['projects','activities','details'])decks[key]=pager($('#'+key))
 
-const about=$('#about'), bio=about.firstElementChild, jobs=$('.jobs')
-const aboutContent=document.createElement('div')
-aboutContent.id='bio'
-about.prepend($('#about .chapterLogo'))
-about.append(aboutContent,decks.about)
-const skills=document.createElement('div')
-skills.append(bio.children[3],bio.children[4])
-const biography=document.createElement('div')
-biography.className='bioIntro'
-biography.append(bio,skills)
-const roleTitle=jobs.querySelector('h3')
-const roles=[...jobs.querySelectorAll('div')]
-const aboutCards=[biography,jobs]
-aboutContent.append(...aboutCards)
-
-function adaptAbout(){
- const compact=innerHeight<720 || innerWidth<=1100
- const area=$('#bio')
- if(area.dataset.layout===(compact?'compact':'wide'))return
- area.dataset.layout=compact?'compact':'wide'
- if(compact){
-   area.replaceChildren(bio,skills,...roles)
-   roles.forEach(el=>el.classList.add('role'))
-   roles[0].prepend(roleTitle)
- }else{
-   biography.append(bio,skills)
-   roles.forEach(el=>el.classList.remove('role'))
-   jobs.replaceChildren(roleTitle,...roles)
-   area.replaceChildren(...aboutCards)
+// Education opens first. On narrow displays, the profile shares the same tab strip.
+const aboutTabs=$('.aboutTabs'), profileTab=$('#profileTab'), profilePanel=$('#aboutProfile')
+const stackAbout=matchMedia('(max-width:819px), (max-height:530px)')
+function showAboutTab(active){
+ for(const tab of aboutTabs.querySelectorAll('button:not([hidden])')){
+  const selected=tab===active
+  tab.setAttribute('aria-selected',String(selected))
+  tab.tabIndex=selected?0:-1
+  document.getElementById(tab.getAttribute('aria-controls')).hidden=!selected
  }
 }
-
+function arrangeAbout(){
+ const compact=stackAbout.matches
+ if(!compact&&profileTab.getAttribute('aria-selected')==='true')showAboutTab($('#educationTab'))
+ profileTab.hidden=!compact
+ if(compact){
+  profilePanel.setAttribute('role','tabpanel')
+  profilePanel.setAttribute('aria-labelledby','profileTab')
+  profilePanel.tabIndex=0
+  $('.historyCard').append(profilePanel)
+  showAboutTab(aboutTabs.querySelector('[aria-selected="true"]'))
+ }else{
+  profilePanel.hidden=false
+  for(const attr of ['role','aria-labelledby','tabindex'])profilePanel.removeAttribute(attr)
+  $('.aboutInfo').append(profilePanel)
+ }
+}
+aboutTabs.onclick=e=>{
+ const tab=e.target.closest('[role=tab]')
+ if(tab)showAboutTab(tab)
+}
+aboutTabs.onkeydown=e=>{
+ const tabs=[...aboutTabs.querySelectorAll('button:not([hidden])')]
+ const i=tabs.indexOf(e.target)
+ const target=({ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:tabs.length-1})[e.key]
+ if(target===undefined)return
+ e.preventDefault()
+ const tab=tabs[(target+tabs.length)%tabs.length]
+ showAboutTab(tab)
+ tab.focus({preventScroll:true})
+}
+stackAbout.addEventListener('change',arrangeAbout)
+arrangeAbout()
 function splitDetails(){
  if(!modal.open||!$('article #name'))return
  const article=$('article'), text=article.firstElementChild, photo=text.nextElementSibling
@@ -162,10 +173,6 @@ function layout(){
   chapterMenu.replaceChildren(...chapters().map(([label,items],i)=>new Option(label+' ('+items.length+')',i,i===chapter,i===chapter)))
   paginate('activities',$('#log'))
  }
- if(current.id==='about'){
-  adaptAbout()
-  paginate('about',aboutContent,aboutContent.dataset.layout==='wide'?2:1)
- }
  if(modal.open){
   splitDetails();adaptDetail()
   if($('#facts'))paginate('details',$('#facts'))
@@ -177,9 +184,9 @@ function relayout(){
 }
 function go(focus=true){
  const match=/^#projects\/(tako|aletheia)$/.exec(location.hash)
- const activity=/^#activities\/(hackathons|achievements|community)$/.exec(location.hash)
+ const activity=/^#activities\/(hackathons|achievements|community|press)$/.exec(location.hash)
  if(activity){
-   chapter=({hackathons:1,community:3,achievements:5})[activity[1]]
+   chapter=({hackathons:1,community:3,achievements:5,press:6})[activity[1]]
    position.activities=0
    renderActivities()
  }

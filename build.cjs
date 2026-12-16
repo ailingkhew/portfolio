@@ -1,7 +1,7 @@
 process.chdir(__dirname)
 const fs=require('fs'),read=f=>fs.readFileSync(f,'utf8')
-let data=f=>'data:'+(f.endsWith('.ttf')?'font/ttf':'image/webp')+';base64,'+fs.readFileSync(f).toString('base64')
-let html=read('index.html').replace(/<link rel="preload".*?>/,'').replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+read('style.css').replace(/assets\/[a-z]+\.ttf/g,data)+'</style>').replace(/assets\/[\w-]+\.webp/g,data)
+let data=f=>'data:'+(f.endsWith('.pdf')?'application/pdf':f.endsWith('.ttf')?'font/ttf':'image/webp')+';base64,'+fs.readFileSync(f).toString('base64')
+let html=read('index.html').replace(/<link rel="preload".*?>/,'').replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+read('style.css').replace(/assets\/[a-z]+\.ttf/g,data)+'</style>').replace(/(?<!\/)assets\/[\w-]+\.(?:webp|pdf)/g,data)
 let photos=Object.fromEntries(['staps','ican','impact-kyoto','about-portrait','makeup-portrait','makeup-studio','calligraphy-practice','calligraphy-display','calligraphy-japan','calligraphy-scroll','dance-kosen','dance-stage','aespa-stage','aespa-dome'].map(f=>[f,data('assets/'+f+'.webp')]))
 html=html.replace(/<script (?:defer )?src="([^"]+)"><\/script>/g,(_,file)=>{
  let source=read(file)

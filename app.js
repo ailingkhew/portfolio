@@ -123,7 +123,7 @@ function translate(){
  updateThemeLabel()
  document.documentElement.lang=ja?'ja':'en'
  for(const link of document.querySelectorAll('header nav a'))link.setAttribute('aria-label',t(link.dataset.label,link.dataset.labelJa))
- document.title=t('Khew Ai Ling · Portfolio','きゅう　あい　りん · ポートフォリオ')
+ document.title=t('Khew Ai Ling | Mechanical Engineering & Applied AI','Khew Ai Ling（きゅう　あい　りん）| 機械工学・応用AI')
  for(const [el,en] of translation)el.innerHTML=t(en,el.dataset.ja)
  for(const b of $$('.lang')){b.textContent=t('日本語','EN');b.lang=t('ja','en')}
  for(const [el,label] of [[$('#close'),t('Close image','画像を閉じる')],[$('#portrait'),t('Enlarge portrait of Khew Ai Ling','きゅう　あい　りんの写真を拡大')],[lever,t('Turn handle to open a project','ハンドルを回してプロジェクトを表示')],[$('nav'),t('Portfolio navigation','サイト内案内')]])el.setAttribute('aria-label',label)
@@ -393,7 +393,13 @@ function renderActivities(){
  const rows=chapters()
  $('#chapters').innerHTML=rows.map(([title,items],i)=>'<button aria-controls="log" data-chapter="'+i+'" aria-pressed="'+(chapter===i)+'"><span>'+title+'</span><small>'+String(items.length).padStart(2,'0')+'</small></button>').join('')
  const [title,items]=rows[chapter]
- $('#log').innerHTML='<h3>'+title+'</h3>'+items.map(([when,what,copy,source,label])=>{
+ $('#log').innerHTML='<h3>'+title+'</h3>'+items.map(([when,what,copy,source,label,coverage])=>{
+  if(coverage){
+   const caption=t('Our Tako team at STAPS Summer 2026','STAPS Summer 2026でのTakoチーム')
+   return '<div class="pressStory"><figure>'+photo('staps',caption)+'<figcaption>'+caption+'</figcaption></figure>'+
+    '<div><small>'+when+'</small><h4>'+what+'</h4><p>'+copy+'</p>'+links(source,label)+'</div>'+
+    '<div><small>'+coverage.date+'</small><h4>'+coverage.title+'</h4><p>'+coverage.text+'</p>'+links(coverage.url,coverage.label)+'</div></div>'
+  }
   const go=typeof source==='number'?'<button class="line" data-activity="'+source+'">'+work[ja][source].name+openArrow+'</button>':source?links(source,label):''
   return '<div class="milestone"><small>'+when+'</small><div><h4>'+what+'</h4><p>'+copy+'</p>'+go+'</div></div>'
  }).join('')
@@ -401,7 +407,7 @@ function renderActivities(){
 $('#chapters').onclick=e=>{
  const button=e.target.closest('[data-chapter]');if(!button)return
  chapter=Number(button.dataset.chapter);renderActivities()
- const anchor=({1:'#activities/hackathons',3:'#activities/community',5:'#activities/achievements'})[chapter]||'#activities'
+ const anchor=({1:'#activities/hackathons',3:'#activities/community',5:'#activities/achievements',6:'#activities/press'})[chapter]||'#activities'
  if(location.hash!==anchor)history.replaceState(null,'',anchor)
  $('#chapters [aria-pressed=true]').focus({preventScroll:true})
 }
