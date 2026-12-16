@@ -22,7 +22,7 @@ function records(){
  [6,3,t('When does translating a scan introduce unsupported detail?','スキャン画像の変換で根拠のない構造が生じる条件を検討。'),'Pix2Pix · Conditional GAN'],
  [7,3,t('My project paired food detection with calorie estimation.','食品検出とカロリー推定を組み合わせました。'),'YOLO · VGG16'],
  [8,3,t('I study solution-based electrodeposition of gallium oxide.','溶液からの電析で酸化ガリウム薄膜を作製する研究です。'),t('Materials research','材料研究')],
- [5,1,t('An exploration of deceptive intent in AI-generated content.','AI生成コンテンツに含まれる欺く意図を調べます。'),t('Exploratory work','探索的研究')]
+ [5,1,t('A family app concept for spotting how a suspicious message tries to influence a decision.','不審なメッセージがどんな行動を促しているかを家族で確認するアプリの構想。'),t('Concept · Scam prevention','構想 · 詐欺被害の防止')]
  ]}
 const photo=(file,alt)=>'<img class="'+(file==='impact-kyoto'?'poster':'')+'" src="assets/'+file+'.webp" alt="'+alt+'">'
 function list(){
@@ -32,10 +32,11 @@ function list(){
  for(const [id,type,summary,result,file,alt] of records()){
   if(category&&type!==category)continue
   const name=work[ja][id].name
+  const intro=id===1?t('Ask about a company decision and check the original record before sharing an answer.','回答の根拠を原文で確認し、担当者が承認してから共有する社内知識台帳。'):summary
   const b=document.createElement('button')
   b.dataset.id=id;b.className='cabinetItem';b.classList.toggle('seen',earned.has(id))
   const arrow='<i aria-hidden="true">↗</i>'
-  b.innerHTML='<div class="shelf"><em>'+String(records().findIndex(r=>r[0]===id)+1).padStart(2,'0')+'</em><img alt="" src="'+figures[id]+'"><i aria-hidden="true">✓</i></div><strong>'+name+arrow+'</strong><span>'+summary+'</span><small>'+result+'</small>'
+  b.innerHTML='<div class="shelf"><em>'+String(records().findIndex(r=>r[0]===id)+1).padStart(2,'0')+'</em><img alt="" src="'+figures[id]+'"><i aria-hidden="true">✓</i></div><strong>'+name+arrow+'</strong><span>'+intro+'</span><small>'+result+'</small>'
   $('#grid').append(b)
  }
 }
@@ -46,6 +47,20 @@ function view(file,alt){
 }
 $('#portrait').onclick=()=>view('about-portrait',t('Khew Ai Ling · Toyohashi University of Technology','きゅう　あい　りん · 豊橋技術科学大学'))
 $('#close').onclick=()=>viewer.close()
+let stepShown=0
+function sampleBlock(ex){
+ const buttons=ex.steps.map(([title],i)=>'<button type="button" data-step="'+i+'" aria-controls="sampleBody" aria-pressed="'+(i===stepShown)+'">'+title+'</button>').join('')
+ return '<h3>'+ex.heading+'</h3><div class="sample"><blockquote>'+ex.question+'</blockquote><div class="stepRow" role="group" aria-label="'+ex.heading+'">'+buttons+'</div><p id="sampleBody" aria-live="polite">'+ex.steps[stepShown][1]+'</p></div>'
+}
+modal.addEventListener('click',e=>{
+ const b=e.target.closest('[data-step]')
+ if(!b)return
+ stepShown=Number(b.dataset.step)
+ for(const button of document.querySelectorAll('[data-step]'))button.setAttribute('aria-pressed',String(button===b))
+ document.querySelector('#sampleBody').textContent=work[ja][selected].example.steps[stepShown][1]
+ const pieces=[...document.querySelectorAll('#facts>.piece')]
+ position.details=Math.max(0,pieces.indexOf(b.closest('.piece')))
+})
 function detail(){
  const p=work[ja][selected],r=records().find(x=>x[0]===selected), [id,type,summary,result,file,alt,url,link]=r
  $('#return').textContent='← '+(opener?.dataset.activity?t('Back to activities','活動歴に戻る'):opener?.classList.contains('slide')?t('Back to photos','写真に戻る'):fromMachine?t('Back to machine','マシンに戻る'):t('Back to projects','一覧に戻る'))
@@ -53,11 +68,14 @@ function detail(){
  if([0,1,2,3,4].includes(id)){
   details+='<h3>'+([1,2,3,4].includes(id)?t('My contribution','私の担当'):t('Team project','チーム制作'))+'</h3><p>'+summary+'</p>'
  }
+ if(p.role)details+='<h3>'+t('My contribution','私の担当')+'</h3><p>'+p.role+'</p>'
  if(id===6)details+='<h3>'+t('My contribution','私の担当')+'</h3><p>'+t('I compared Pix2Pix, U-Net and PatchGAN using SPring-8 scans collected by my lab.','研究室がSPring-8で測定した画像でPix2Pix、U-Net、PatchGANを比較しました。')+'</p>'
  if(id===3)details+='<h3 class="meta">'+result+'</h3>'
  details+='<h3>'+t('Project','概要')+'</h3><p>'+p.description+'</p>'
+ if(id===5)details+='<h3>'+t('Project stage','開発段階')+'</h3><p>'+t('The proposal uses example risk scores. It reports no measured detection accuracy.','企画段階のアプリです。企画書のリスクスコアは例示で、判定精度の実測値ではありません。')+'</p>'
  if(file)details+='<h3>'+t('Team result','チームの成果')+'</h3><p>'+result+'</p>'
  if(id===1)details+='<p>'+t('We reached the final pitch. Evaluation on real customer data is still pending.','最終ピッチに進みました。顧客の実データによる評価は今後の課題です。')+'</p>'
+ if(p.example)details+=sampleBlock(p.example)
  if(p.tools.length)details+='<h3>'+t('Tools & methods','使用技術')+'</h3><p>'+p.tools.join(' · ')+'</p>'
  details+='<div class="actions">'+(p.href?links(p.href,p.link):'')+(url?links(url,link):'')+'</div>'
  if(fromMachine)details+='<a href="#projects" id="jump" class="line">'+t('View all projects →','プロジェクト一覧 →')+'</a>'
@@ -69,13 +87,15 @@ function detail(){
  if(fromMachine)$('#jump').onclick=()=>modal.close('projects')
 }
 function openProject(id,source,machine=false){
+ stepShown=0
  earned.add(id)
  try{sessionStorage.setItem('khew.portfolio.collection',JSON.stringify([...earned]))}catch{}
  updateProgress();selected=id;fromMachine=machine;opener=source;detail()
- modal.classList.toggle('unboxed',fromMachine);modal.returnValue='';modal.showModal();modal.scrollTop=0;$('#return').focus({preventScroll:true})
+ modal.classList.toggle('unboxed',fromMachine);modal.returnValue='';if(!modal.open)modal.showModal();modal.scrollTop=0;$('#return').focus({preventScroll:true})
 }
 $('#return').onclick=()=>modal.close()
 modal.onclose=()=>{
+ if(modal.open)return
  const target=modal.returnValue==='projects'?$('#projects'):opener?.dataset.activity?$('[data-activity="'+selected+'"]'):fromMachine||opener?.classList.contains('slide')?opener:$('[data-id="'+selected+'"]')
  target?.focus({preventScroll:true})
  selected=-1
@@ -272,6 +292,8 @@ function renderActivities(){
 $('#chapters').onclick=e=>{
  const button=e.target.closest('[data-chapter]');if(!button)return
  chapter=Number(button.dataset.chapter);renderActivities()
+ const anchor=chapter===3?'#activities/community':chapter===5?'#activities/achievements':'#activities'
+ if(location.hash!==anchor)history.replaceState(null,'',anchor)
  $('#chapters [aria-pressed=true]').focus({preventScroll:true})
 }
 $('#log').onclick=e=>{
@@ -299,7 +321,8 @@ function coinState(){
  $('#dog').setAttribute('aria-label',t('Open the secret dachshund capsule','ダックスフントのシークレットを開く'))
  $('.tray').classList.toggle('paid',paid)
  $('.play').classList.toggle('readyDial',paid)
- $('.tray h2').textContent=paid?t('Turn the dial','ハンドルを回す'):t('Insert a coin','コインを入れる')
+ $('.tray label').htmlFor=paid?'lever':'coin'
+ $('.tray label').textContent=paid?t('Turn the dial','ハンドルを回す'):t('Insert a coin','コインを入れる')
  $('#message').textContent=paid?t('Turn the handle to reveal a project.','ハンドルを回すと作品が現れます。'):t('Tap or drag a coin to play for free.','タップするか、投入口へドラッグ。何度でも無料で回せます。')
  $('.draw span').textContent=busy?t('Skip reveal','演出をスキップ'):paid?t('Turn the dial','ハンドルを回す'):t('Open a capsule','カプセルを開ける')
 }

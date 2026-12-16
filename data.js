@@ -18,14 +18,33 @@ const work = [
       "id": "tako",
       "name": "Tako",
       "category": "Applied AI · STAPS 2026",
-      "description": "An on-premise company knowledge register. Ask a question across connected tools and get a locally drafted answer with citations. A person approves anything intended for external use.",
+      "description": "Tako runs on the company’s own servers. Pick one source, ask a question and check the passages cited in the draft. A person must approve any external action.",
       "tools": [
+        "gbrain",
         "Ollama",
-        "Retrieval",
+        "Keyword and vector search",
         "Human review"
       ],
       "href": "https://github.com/Airinggg/tako",
-      "link": "Tako on GitHub"
+      "link": "Tako on GitHub",
+      "example": {
+        "heading": "Example · A team handover",
+        "question": "“Which version did the team approve?”",
+        "steps": [
+          [
+            "Source",
+            "Select the project notes. The latest decision names version B and records who approved it."
+          ],
+          [
+            "Draft",
+            "Tako cites the note in its draft answer, “Version B.” Open the note to check the author and date."
+          ],
+          [
+            "Review",
+            "A reviewer checks the draft and decides whether to share it. Nothing is sent automatically."
+          ]
+        ]
+      }
     },
     {
       "id": "kurasu",
@@ -65,9 +84,28 @@ const work = [
     {
       "id": "aletheia",
       "name": "Aletheia",
-      "category": "Applied AI · Digital trust",
-      "description": "An exploration of how to identify deceptive intent in AI-generated content and help protect people targeted by scams.",
-      "tools": []
+      "category": "Applied AI · Family safety concept",
+      "description": "A family could check a suspicious message, image or voice note before acting on it. Aletheia would explain what the sender wants, who might benefit and what could go wrong.",
+      "tools": [],
+      "role": "I proposed a way for families to spot pressure tactics in potential AI scams.",
+      "example": {
+        "heading": "Example · A voice message",
+        "question": "“It’s me. I need money now. Please don’t call.”",
+        "steps": [
+          [
+            "Intent",
+            "The speaker wants an urgent transfer and discourages a call that could confirm their identity."
+          ],
+          [
+            "Benefit",
+            "Who gets the money? A familiar voice alone cannot tell you who controls the receiving account."
+          ],
+          [
+            "Risk",
+            "The money could go to an impersonator. Check with the family member using a number you already know."
+          ]
+        ]
+      }
     },
     {
       "id": "micro-ct",
@@ -118,14 +156,33 @@ const work = [
       "id": "tako",
       "name": "Tako",
       "category": "AI応用 · STAPS 2026",
-      "description": "オンプレミスで動く社内ナレッジ管理ツールです。質問すると、連携したツールから情報を検索し、出典付きの回答案をローカルで生成します。社外向けに使う内容は、人が確認・承認します。",
+      "description": "Takoは、社内の情報を自社環境で管理する知識台帳です。情報源を一つ選んで質問すると、根拠となる箇所を引用した回答案が返ります。社外に送るには担当者の承認が必要です。",
       "tools": [
+        "gbrain",
         "Ollama",
-        "情報検索",
-        "人によるレビュー"
+        "キーワード検索・ベクトル検索",
+        "人による承認"
       ],
       "href": "https://github.com/Airinggg/tako",
-      "link": "GitHubでTakoを見る"
+      "link": "GitHubでTakoを見る",
+      "example": {
+        "heading": "使用例 · 業務の引き継ぎ",
+        "question": "「チームが承認したのはどの版？」",
+        "steps": [
+          [
+            "情報源",
+            "プロジェクトの議事録を選びます。最新の記録には、B案と承認者の名前が残っています。"
+          ],
+          [
+            "回答案",
+            "Takoが「B案です」と引用付きで回答案を作成。議事録を開いて作成者と日付を確認します。"
+          ],
+          [
+            "承認",
+            "担当者が内容を確認し、共有するかどうかを判断します。自動送信はされません。"
+          ]
+        ]
+      }
     },
     {
       "id": "kurasu",
@@ -165,9 +222,28 @@ const work = [
     {
       "id": "aletheia",
       "name": "Aletheia",
-      "category": "AI応用 · デジタルトラスト",
-      "description": "AI生成コンテンツに含まれる人を欺く意図を見極め、詐欺の標的になった人を守るための方法を探る取り組みです。",
-      "tools": []
+      "category": "AI応用 · 家族向けアプリの構想",
+      "description": "届いたメッセージや画像、音声に不審な点があれば、行動する前に家族で確認できます。どんな行動を促しているか、誰が利益を得るか、どんな被害が起こり得るかを伝える構想です。",
+      "tools": [],
+      "role": "生成AIを使った詐欺で、相手が判断を急がせる手口に家族で気づけるアプリを構想しました。",
+      "example": {
+        "heading": "想定例 · 音声メッセージ",
+        "question": "「私だよ。すぐ送金して。電話はしないで」",
+        "steps": [
+          [
+            "意図",
+            "送金を急がせ、本人かどうかを確かめる電話をさせないようにしています。"
+          ],
+          [
+            "受益者",
+            "お金を受け取るのは誰でしょう。聞き慣れた声だけでは、振込先の口座の持ち主は分かりません。"
+          ],
+          [
+            "リスク",
+            "なりすましの相手に送金する恐れがあります。以前から知っている連絡先で家族に確認します。"
+          ]
+        ]
+      }
     },
     {
       "id": "micro-ct",

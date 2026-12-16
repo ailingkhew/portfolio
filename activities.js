@@ -22,11 +22,12 @@ function chapters(){
  [bi("Selected · 2026.10","選抜 · 2026.10"),"LLMATCH Season 5",bi("I joined the University of Tokyo’s Matsuo-Iwasawa Laboratory program to study large language models and explore their use in lab automation.","東京大学松尾・岩澤研究室のプログラムに選抜され、大規模言語モデルの基礎と応用を学び、研究自動化への活用を検討しています。")],
  ["2026.08–10","Tako · STAPS Summer 2026",bi("During STATION Ai’s student entrepreneurship program, I interviewed small businesses in Toyohashi. Our team reached the final pitch and received the STAPS Special Prize.","STATION Aiの学生起業家育成プログラムで豊橋の中小企業にヒアリングを行い、チームで最終ピッチに進み、STAPS Special Prizeを受賞しました。"),1],
  ["2026.10.15",bi("Higashi Aichi Shimbun","東愛知新聞"),bi("The newspaper featured my experience combining engineering with early work on a business idea.","大学での学びと技術・ビジネス活動、起業準備について取材を受けました。"),"https://higashiaichi.jp/news/detail.php?id=28069",bi("Read the feature","記事を読む")],
- [bi("Member · 2026.05","メンバー · 2026.05"),bi("Google AI Student Community","Google AI学生コミュニティ"),bi("I shared Gemini examples on campus. In Google Japan’s Gemini in Chrome program, I was a top 10 finalist and received the Google Award. I was also invited to give a lightning talk in Shibuya.","学内でGeminiの活用例を紹介しました。Google Japanの「Gemini in Chrome」でトップ10ファイナリストに選ばれ、Google賞を受賞。渋谷オフィスでのライトニングトークにも招待されました。")],
  [bi("Startup exchange","起業家交流"),"Tokyo Innovation Base",bi("I listened to pitches by Singaporean startups and spoke directly with the founders about reaching customers.","シンガポールのスタートアップによるピッチを聴き、創業者と顧客への技術の届け方について意見交換しました。")],
  ["2020",bi("Mountain City Map · Ipoh","山城人文地图 · イポー"),bi("I helped create and edit a collection of fifteen essays about the city of Ipoh.","イポーの街を題材にした15編のエッセイ集の制作・編集に参加しました。")]
  ]],
  [bi("Community","地域・交流"),[
+ [bi("Dec 21, 2026 – Feb 28, 2027","2026年12月21日〜2027年2月28日"),bi("Sajuping Ambassador · First cohort","サジュピン アンバサダー第1期"),bi("I was appointed to the first group of ambassadors for Sajuping, an AI app for Four Pillars astrology.","AI四柱推命アプリ「サジュピン」の第1期アンバサダーに任命されました。"),bi("https://sajuping.ai/en/home","https://sajuping.ai/ja/home"),bi("About the app","アプリの紹介")],
+ [bi("Member since May 2026","2026年5月から在籍"),bi("Google AI Student Community","Google AI 学生コミュニティ"),bi("I share practical ways to use Gemini with students on campus.","学内で学生にGeminiの使い方や活用例を紹介しています。")],
  [bi("Youth member · 2025.04","若者議員 · 2025.04"),bi("Toyohashi Wakaba Council","豊橋わかば議会"),bi("With the Enishi Support Committee, I co-proposed a way to connect young volunteers with local organizations and presented it to the mayor and city councillors. The city adopted the proposal.","縁サポート委員会で「だもんで若者がやるっていっとるじゃん！」を共同提案し、豊橋市長と市議会議員に発表しました。提案は採択されました。"),"https://www.city.toyohashi.lg.jp/secure/10519/R8midokorokikoukaikaku.pdf#page=42",bi("City document · p. 42","市の資料 · 42ページ")],
  [bi("Volunteer · 2026","ボランティア · 2026"),bi("Aichi-Nagoya Asian Games","愛知・名古屋アジア競技大会"),bi("I worked with other volunteers and event staff to support Games operations.","ほかのスタッフと協力し、大会の運営を支えました。")],
  [bi("Volunteer","ボランティア"),bi("Tokaido cleanup","東海道五十三次の清掃活動"),bi("I joined a community cleanup along the historic Tokaido route.","東海道五十三次に関する清掃活動に参加し、地域の環境美化に取り組みました。")],
@@ -40,7 +41,9 @@ function chapters(){
  ["2025.04",bi("Deputy class representative","機械工学課程3年次副代表"),bi("I represented third-year mechanical engineering students in campus activities.","機械工学課程の3年次副代表として学内活動に参加しました。")],
  [bi("English tutor","英語学習支援"),bi("Eiken preparation","英検対策"),bi("I tutored middle and high school students who went on to pass Eiken Grade 2 and Pre-1 exams.","中高生の英語学習を支援し、担当した生徒たちが英検2級・準1級に合格しました。")]
  ]],
- [bi("Awards & languages","学業賞・語学"),[
+ [bi("Achievements","受賞・修了・資格"),[
+ [bi("Course completed","集中講義修了"),bi("Large Language Models 1","大規模言語モデル1"),bi("I completed this intensive course offered by the Matsuo-Iwasawa Laboratory at the University of Tokyo.","東京大学の松尾・岩澤研究室が主宰する集中講義「大規模言語モデル1」を修了しました。"),"https://weblab.t.u-tokyo.ac.jp/lecture/course-list/large-language-model/",bi("Course overview","講座概要")],
+ [bi("Top 10 finalist","トップ10ファイナリスト"),bi("Kanji AI (幹事AI) · Gemini in Chrome","幹事AI · Gemini in Chrome"),bi("I presented Kanji AI at Google Japan’s Shibuya office. It helps organizers choose a venue for guests with long commutes or early last trains.","Google Japanの渋谷オフィスで「幹事AI」を発表しました。移動時間が最も長い人や終電が早い人に配慮し、幹事の会場選びを支援します。"),"https://lnkd.in/p/gY5ApZKH",bi("My LinkedIn post","LinkedInの投稿")],
  ["2025","TOEIC",bi("Score of 955.","955点を取得。")],
  ["2024","JLPT N1",bi("Passed the Japanese-Language Proficiency Test at N1 level.","日本語能力試験N1に合格。")],
  ["2020","INTEC Academic Excellence Award",bi("Awarded during my preparatory studies for university in Japan.","日本留学準備課程で受賞しました。")],

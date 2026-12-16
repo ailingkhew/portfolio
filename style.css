@@ -779,3 +779,125 @@ header nav a[aria-current=page] .charm{transform:translateY(-1px) scale(1.055)}
  header nav .charm{width:clamp(31px,8.9vw,38px);height:clamp(31px,8.9vw,38px)}
  #theme .charm{width:30px;height:30px}
 }
+
+#projectTitle:has(.jumpSample){display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:4px}
+#projectTitle .meta{grid-column:1/-1}
+.jumpSample{background:var(--sheet);border:1px solid var(--border);box-shadow:var(--edge-light);color:var(--blue);font:750 14px/1.2 var(--font);border-radius:24px;padding:9px 13px}
+.jumpSample:hover,.stepRow button[aria-pressed=false]:hover{background:var(--wash)}
+@media(max-height:530px){.jumpSample{font-size:13px;padding-block:4px}}
+/* An example within a project. Visitors choose which part to examine. */
+.sample{border-radius:18px;padding:12px 15px;background:var(--sheet);box-shadow:inset 0 1px 2px var(--glint);border:1px solid var(--border)}
+.sample blockquote{font-size:17px;font-weight:750;margin:0;line-height:1.32}
+.stepRow{display:flex;gap:5px;align-items:center;margin:7px 0}
+.stepRow button{padding:7px 13px;font-size:14px;color:var(--blue);border-radius:24px;min-width:44px}
+.stepRow button[aria-pressed=true]{background:var(--blue);color:var(--paper)}
+.sample p{font-size:16px;line-height:1.4}
+@media(max-width:460px){
+ .sample{padding:10px}.stepRow button{font-size:13px;padding-inline:9px}
+ .sample blockquote,.sample p{font-size:15px}
+}
+@media(max-height:530px){
+ #facts .piece:has(.sample) h3{font-size:13px;margin:0}
+ .sample{padding:3px 7px}
+ .sample blockquote,.sample p{font-size:13px;line-height:1.25}
+ .stepRow{margin:0}.stepRow button{font-size:13px;padding:2px 10px}
+}
+@media(max-height:350px) and (min-width:480px){
+ #grid .cabinetItem{row-gap:1px;padding:0}
+ #activities #log .milestone{padding-block:2px}
+ #activities #log .milestone p{font-size:14px;line-height:1.28}
+}
+
+/* The full photograph opens from a framed portrait on the home page. */
+#home #portrait.photo{
+ flex:none;position:relative;display:block;width:min(60%,18.6vw,30dvh,282px);aspect-ratio:1;padding:0;
+ border:0;background:none;box-shadow:none;border-radius:50%;transform:none;overflow:visible;
+ -webkit-backdrop-filter:none;backdrop-filter:none
+}
+#portrait svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 9px 12px #74427929)}
+#home .hello{gap:0}
+#home .hello .hand{white-space:nowrap}
+#home .hello>div{margin-left:-1%;margin-top:6%}
+#home .hello>div svg{margin-left:4%}
+#home .intro h1{margin-top:6px}
+#contact .actions{gap:8px 20px;display:grid;grid-template-columns:max-content max-content;align-items:center;justify-items:start}
+#contact .sns{gap:7px}
+#contact .sns svg{width:19px;height:19px;color:var(--blue)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ #home #portrait:hover{transform:translateY(-4px) rotate(-3deg) scale(1.04)}
+}
+@media(min-width:751px) and (max-width:1100px){
+ #home #portrait.photo{width:min(57%,24dvh)}
+ #home .hello .hand{font-size:clamp(18px,2.1vw,23px)}
+ :lang(ja) #home .hello .hand{font-size:17px}
+}
+@media(max-width:750px) and (min-height:531px){
+ #home .intro{grid-template-columns:minmax(0,1fr) auto;gap:3px 2px;padding-top:6px}
+ #home .hello{grid-column:2;grid-row:1/3;margin-right:0}
+ #home #portrait.photo{width:min(35vw,18dvh,194px)}
+ #home .intro h1{grid-area:1/1;margin:0;align-self:end;font-size:min(12.3vw,72px)}
+ :lang(ja) #home .intro h1{font-size:6.9vw}
+ #home .lead{grid-area:2/1;align-self:start;font-size:clamp(14px,3.85vw,18px);line-height:1.4}
+ #home .intro .actions{grid-area:3/1/4/3;margin-top:2px}
+}
+@media(max-width:750px) and (max-height:620px){
+ #home .intro h1{align-self:center}
+ #home #portrait.photo{width:min(29vw,15dvh)}
+ #home .hello{grid-row:1}
+ #home .intro .actions{grid-row:2}
+}
+@media(max-height:530px) and (min-width:480px){
+ #home #portrait.photo{width:min(22dvh,16vw)}
+ #home .intro h1{margin:2px 0}
+}
+@media(max-width:750px) and (max-height:530px){
+ #home .intro .hello{margin-right:0}
+}
+@media(max-width:950px){
+ #contact .actions{gap:4px 12px}
+ #contact .actions a{font-size:15px}
+}
+@media(max-width:375px),(max-height:530px) and (max-width:740px){
+ #contact .actions{gap:2px 9px;margin-top:7px}
+ #contact .actions a{font-size:13px}
+ #contact .actions .primary{padding:6px 9px}
+ #contact .chapterLogo{margin-bottom:2px}
+}
+
+/* Bring the first interaction alongside the capsule chamber. */
+#home .tray h2 label{cursor:pointer}
+@media(min-width:951px) and (min-height:531px){
+ #home .tray{top:-8dvh}
+}
+@media(min-width:751px) and (max-width:950px) and (min-height:531px){
+ main>#home{grid-template-rows:auto minmax(0,1fr)}
+ #home .tray{grid-area:1/1/2/3;max-width:500px;gap:0 14px;padding-block:12px 0}
+ #home .tray h2{line-height:1.12}
+ #home .tray #coin{height:94px;--coin-size:83px;justify-self:end}
+ #home .tray #progress{min-height:34px}
+ #home .intro,#home .play{grid-row:2}
+}
+@media(max-width:750px) and (min-height:531px){
+ main>#home{grid-template-rows:auto minmax(0,1fr) auto auto;--coin-span:clamp(60px,19vw,87px)}
+ #home .play{grid-area:2/1}
+ #home .machine{left:5.75%;max-width:94%;max-height:min(101vw,510px);align-self:center}
+ #home .playbar{padding:0;margin-top:4px;min-height:56px}
+ #home .tray{display:contents}
+ #home .tray h2,#home #coin{
+  display:grid;place-items:center;position:relative;grid-area:2/1;align-self:center;justify-self:start;
+  width:calc(var(--coin-span) + 9px);z-index:3;left:0;top:-15%;bottom:auto;margin:0
+ }
+ #home #coin{height:calc(var(--coin-span) + 6px);--coin-size:var(--coin-span);padding:0}
+ #home .tray h2{font-size:clamp(21px,5.8vw,27px);line-height:.98;transform:translateY(calc(-.5 * var(--coin-span) - 32px)) rotate(-6deg);text-wrap:balance}
+ :lang(ja) #home .tray h2{font-size:clamp(14px,3.8vw,17px);line-height:1.18}
+ #home #progress,#home #message{grid-column:1;justify-self:center;margin:0 auto}
+ #home #message{grid-row:3;padding:4px 0 6px}
+ #home #progress{grid-row:4;min-height:38px}
+}
+@media(max-width:750px) and (max-height:530px) and (min-width:480px){
+ #home .tray{top:-3dvh}
+}
+@media(prefers-reduced-motion:no-preference){
+ .tray:not(.paid) #coin:not(:active) .token svg{animation:coinHello 1.4s .8s ease-in-out 2}
+}
+@keyframes coinHello{0%,100%{translate:0 0}50%{translate:0 -6px}}

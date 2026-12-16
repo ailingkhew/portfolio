@@ -7,8 +7,9 @@ Khew Ai Ling’s bilingual portfolio for applied AI, mechanical engineering, ima
 ## Explore
 
 - **Projects** (`#projects`) filters nine projects by field. Use the project picker or the arrows to change pages within this section. Open a project for contributions, tools and available evidence, then return to the same card.
+- [Tako](https://ailingkhew.github.io/portfolio/#projects/tako) and [Aletheia](https://ailingkhew.github.io/portfolio/#projects/aletheia) include short, interactive examples. Choose **Try example** to focus the three steps.
 - **Photos** (`#photos`) connects event photographs and an award poster to the corresponding projects.
-- **Activities** (`#activities`) groups research, hackathons, programs and press, community activities, teaching, and academic awards and languages.
+- **Activities** (`#activities`) groups research, hackathons, programs and press, community activities, teaching, and achievements. [Achievements](https://ailingkhew.github.io/portfolio/#activities/achievements) and [Community](https://ailingkhew.github.io/portfolio/#activities/community) also open directly.
 - **About** (`#about`) and **Contact** (`#contact`) cover experience, skills and professional profiles.
 
 Insert a free coin and turn the dial, or choose **Open a capsule**. Each discovery adds a collectible to a card you can save as a PNG. Look for a dachshund near the machine.

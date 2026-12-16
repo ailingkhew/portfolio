@@ -56,6 +56,19 @@ function splitDetails(){
  let heading=$('#projectTitle')
  if(!heading){heading=document.createElement('div');heading.id='projectTitle';article.before(heading)}
  heading.replaceChildren(text.querySelector('.meta'),text.querySelector('h2'))
+ if(text.querySelector('.sample')){
+   const jump=document.createElement('button')
+   jump.className='jumpSample'
+   jump.textContent=labels('Try example →','例を見る →')
+   jump.onclick=()=>{
+     const sample=$('#facts .sample')
+     const pieces=[...$('#facts').children]
+     position.details=pieces.indexOf(sample.closest('.piece'))
+     layout()
+     sample.querySelector('[aria-pressed=true]').focus({preventScroll:true})
+   }
+   heading.append(jump)
+ }
  const parts=[]
  let piece
  for(const node of [...text.children]){
@@ -163,7 +176,15 @@ function relayout(){
  scheduled=requestAnimationFrame(layout)
 }
 function go(focus=true){
- const next=pages.find(s=>s.id===location.hash.slice(1))||hero
+ const match=/^#projects\/(tako|aletheia)$/.exec(location.hash)
+ const activity=/^#activities\/(achievements|community)$/.exec(location.hash)
+ if(activity){
+   chapter=activity[1]==='community'?3:5
+   position.activities=0
+   renderActivities()
+ }
+ const next=activity?$('#activities'):match?$('#projects'):pages.find(s=>s.id===location.hash.slice(1))||hero
+ if(!match&&modal.open&&current===next&&next.id==='projects')modal.close()
  if(current!==next){
   if(modal.open)modal.close()
   if(viewer.open)viewer.close()
@@ -176,6 +197,20 @@ function go(focus=true){
   if(focus&&!reduced.matches)current.animate([{opacity:.4,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:265,easing:'ease-out'})
  }
  layout()
+ if(match){
+   const id=work[ja].findIndex(p=>p.id===match[1])
+   if(category!==0){category=0;list()}
+   position.projects=records().findIndex(item=>item[0]===id)
+   lastCategory=category
+   layout()
+   const button=document.querySelector('[data-id="'+id+'"]')
+   if(!modal.open||selected!==id){
+    position.details=0
+    if(!modal.open)button.focus({preventScroll:true})
+    openProject(id,button)
+   }
+   return
+ }
  if(focus)current.focus({preventScroll:true})
 }
 window.addEventListener('hashchange',()=>go())
@@ -199,5 +234,8 @@ const dialogUpdates=new MutationObserver(()=>{if(modal.open){splitDetails();layo
 dialogUpdates.observe(modal,{attributes:true,attributeFilter:['open']})
 const textUpdates=new MutationObserver(()=>{if(modal.open&&$('article #name'))layout()})
 textUpdates.observe($('article'),{childList:true})
-modal.addEventListener('close',()=>{position.details=0;relayout()})
+modal.addEventListener('close',()=>{
+ if(!modal.open&&/^#projects\/(tako|aletheia)$/.test(location.hash))history.replaceState(null,'','#projects')
+ position.details=0;relayout()
+})
 go(!!location.hash)

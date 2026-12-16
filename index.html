@@ -31,7 +31,34 @@
 <main>
 <section id="home" tabindex="-1"><div class="room" aria-hidden="true"><div class="floor"></div><div class="orbit"></div></div>
 <div class="intro">
-<div class="hello"><button id="portrait" class="photo"><img width="960" height="1280" src="assets/about-portrait.webp" alt="Khew Ai Ling" /></button><div>
+<div class="hello"><button id="portrait" class="photo" type="button" aria-label="Khew Ai Ling" aria-haspopup="dialog">
+<svg viewBox="247 504 486 486" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <radialGradient id="portraitGlass" cx=".37" cy=".31" r=".71">
+   <stop stop-color="#fff" stop-opacity=".8"/><stop offset=".47" stop-color="#ffc6e2" stop-opacity=".41"/>
+   <stop offset=".76" stop-color="#c3b8f5" stop-opacity=".69"/><stop offset=".94" stop-color="#eadcff" stop-opacity=".82"/><stop offset="1" stop-color="#cba4cf"/>
+  </radialGradient>
+  <linearGradient id="portraitRim" x1=".23" y1=".01" x2=".61" y2="1">
+   <stop stop-color="#fff"/><stop offset=".39" stop-color="#efbada"/><stop offset=".7" stop-color="#faf6ff"/><stop offset=".95" stop-color="#ad93cb"/><stop offset="1" stop-color="#ffecfa"/>
+  </linearGradient>
+  <radialGradient id="pearl" cx=".32" cy=".25" r=".78">
+   <stop stop-color="white"/><stop offset=".4" stop-color="#ffdaec"/><stop offset=".82" stop-color="#ca90bc"/><stop offset="1" stop-color="#f3cdea"/>
+  </radialGradient>
+  <clipPath id="portraitMask">
+   <path d="M388 765 C402 734 400 698 404 667 Q407 630 415 612 Q424 588 443 580 Q455 565 483 573 C515 582 535 612 547 657 Q552 678 571 713 Q612 715 635 739 Q640 745 642 758 Q659 765 665 783 Q688 797 683 825 Q683 849 662 862 Q659 896 634 916 L624 972 L451 985 Q434 937 438 882 C424 898 396 887 370 848 L350 854 Q339 864 328 855 L309 849 Q293 846 295 836 L295 817 Q300 799 314 795 L329 793 L330 748 Q331 732 339 736 Q345 738 344 758 L345 787 Q345 796 351 791 L370 765 Q382 756 384 770 L373 790 Q381 785 388 765Z"/>
+  </clipPath>
+  <clipPath id="portraitBase"><circle cx="505" cy="758" r="191"/><rect x="250" y="525" width="395" height="338"/></clipPath>
+ </defs>
+ <circle cx="505" cy="758" r="205" fill="url(#portraitGlass)" stroke="url(#portraitRim)" stroke-width="5"/>
+ <circle cx="505" cy="758" r="193" fill="none" stroke="white" stroke-opacity=".65" stroke-width="3"/>
+ <path d="M335 674 Q357 619 421 591" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" opacity=".75"/>
+ <g clip-path="url(#portraitBase)"><image href="assets/about-portrait.webp" width="960" height="1280" clip-path="url(#portraitMask)"/></g>
+ <path d="M388 911 A194 194 0 0 0 645 892" fill="none" stroke="url(#portraitRim)" stroke-width="6" stroke-linecap="round"/>
+ <path d="M615 589 Q617 628 651 632 Q617 635 615 671 Q611 635 580 632 Q611 628 615 589Z" fill="#fff" stroke="#fff6" stroke-width="4"/>
+ <circle cx="327" cy="601" r="18" fill="url(#pearl)"/>
+ <circle cx="675" cy="890" r="22" fill="url(#pearl)"/>
+ <circle cx="699" cy="857" r="9" fill="url(#pearl)"/>
+</svg></button><div>
 <span class="hand" data-ja="あいりんです！">Hi, I’m Irene!</span>
 <svg width="51" height="22" viewBox="0 0 51 22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M49 5Q26 29 3 4m0 0 1 12M3 4l14 1"/></svg></div></div>
 <h1 data-ja="きゅう　あい　りん">Khew Ai Ling</h1>
@@ -49,7 +76,7 @@
 </div>
 <aside class="tray">
 
-<h2 data-ja="コインを入れる">Insert a coin</h2>
+<h2><label for="coin">Insert a coin</label></h2>
 <button id="coin" type="button"><span class="dish" aria-hidden="true"><span class="token">
 <svg viewBox="0 0 112 112" focusable="false" aria-hidden="true">
 <defs>
@@ -112,7 +139,7 @@
 <h2 class="chapterLogo"><img class="charm" width="40" height="40" alt="" aria-hidden="true" src="assets/icon-activities.webp"><span class="visually-hidden" data-ja="活動歴・受賞歴">Activities & awards</span></h2>
 <div class="recordLayout"><div id="chapters"></div><div id="log"></div></div>
 </section>
-<section id="contact" tabindex="-1"><div><h2 class="chapterLogo"><img class="charm" width="40" height="40" alt="" aria-hidden="true" src="assets/icon-contact.webp"><span class="visually-hidden" data-ja="連絡先">Contact</span></h2><div class="actions"><a class="primary" href="https://www.linkedin.com/in/khew-ai-ling-b094833b4/" target="_blank" rel="noopener" data-ja="LinkedInで連絡 ↗">Contact on LinkedIn ↗</a><a href="https://github.com/ailingkhew" class="line" target="_blank" rel="noopener">GitHub ↗</a><a class="line" href="#home" data-ja="マシンに戻る">Back to machine</a></div></div><button class="business" id="flip"><span class="paper front"><strong>Khew Ai Ling</strong><span>きゅう　あい　りん</span><small data-ja="裏面を見る ↻">Turn over ↻</small></span><span class="paper back"><strong data-ja="豊橋技術科学大学">Toyohashi University of Technology</strong><span data-ja="機械工学 ・ 応用AI ・ 材料研究">Mechanical engineering · AI · Materials</span><small data-ja="表面を見る ↻">Turn back ↻</small></span></button></section>
+<section id="contact" tabindex="-1"><div><h2 class="chapterLogo"><img class="charm" width="40" height="40" alt="" aria-hidden="true" src="assets/icon-contact.webp"><span class="visually-hidden" data-ja="連絡先">Contact</span></h2><div class="actions"><a class="primary" href="https://www.linkedin.com/in/khew-ai-ling-b094833b4/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/ailingkhew" class="line" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.instagram.com/q.eirene/" aria-label="Instagram @q.eirene" class="sns line" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="6"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.7" cy="6.5" r="1.25" fill="currentColor" stroke="none"/></svg>@q.eirene ↗</a><a class="line" href="#home" data-ja="マシンへ">Play again</a></div></div><button class="business" id="flip"><span class="paper front"><strong>Khew Ai Ling</strong><span>きゅう　あい　りん</span><small data-ja="裏面を見る ↻">Turn over ↻</small></span><span class="paper back"><strong data-ja="豊橋技術科学大学">Toyohashi University of Technology</strong><span data-ja="機械工学 ・ 応用AI ・ 材料研究">Mechanical engineering · AI · Materials</span><small data-ja="表面を見る ↻">Turn back ↻</small></span></button></section>
 </main>
 <dialog id="details" aria-labelledby="name"><div class="toolbar"><button id="return"></button><button class="lang" lang="ja">日本語</button></div><article></article></dialog>
 <dialog id="viewer" aria-labelledby="caption"><button id="close" autofocus>×</button><img alt=""><p id="caption"></p></dialog>
