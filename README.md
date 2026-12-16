@@ -1,6 +1,6 @@
 # Khew Ai Ling · Portfolio
 
-[Open the portfolio](https://airin421.github.io/portfolio/)  ·  [Projects](https://airin421.github.io/portfolio/#projects)  ·  [Research and activities](https://airin421.github.io/portfolio/#activities)
+[Open the portfolio](https://ailingkhew.github.io/portfolio/)  ·  [Projects](https://ailingkhew.github.io/portfolio/#projects)  ·  [Research and activities](https://ailingkhew.github.io/portfolio/#activities)
 
 Khew Ai Ling’s bilingual portfolio for applied AI, mechanical engineering, imaging and materials research. The capsule machine pairs each project with a collectible miniature. The Projects and Activities links go straight to the work.
 
