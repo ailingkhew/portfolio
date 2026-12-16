@@ -120,12 +120,13 @@ $('#projects').onclick=e=>{
  else if(b.dataset.id!==undefined)openProject(+b.dataset.id,b)
 }
 function translate(){
+ updateThemeLabel()
  document.documentElement.lang=ja?'ja':'en'
  for(const link of document.querySelectorAll('header nav a'))link.setAttribute('aria-label',t(link.dataset.label,link.dataset.labelJa))
  document.title=t('Khew Ai Ling · Portfolio','きゅう　あい　りん · ポートフォリオ')
  for(const [el,en] of translation)el.innerHTML=t(en,el.dataset.ja)
  for(const b of $$('.lang')){b.textContent=t('日本語','EN');b.lang=t('ja','en')}
- for(const [el,label] of [[theme,t('Dark theme','ダークテーマ')],[$('#close'),t('Close image','画像を閉じる')],[$('#portrait'),t('Enlarge portrait of Khew Ai Ling','きゅう　あい　りんの写真を拡大')],[lever,t('Turn handle to open a project','ハンドルを回してプロジェクトを表示')],[$('nav'),t('Portfolio navigation','サイト内案内')]])el.setAttribute('aria-label',label)
+ for(const [el,label] of [[$('#close'),t('Close image','画像を閉じる')],[$('#portrait'),t('Enlarge portrait of Khew Ai Ling','きゅう　あい　りんの写真を拡大')],[lever,t('Turn handle to open a project','ハンドルを回してプロジェクトを表示')],[$('nav'),t('Portfolio navigation','サイト内案内')]])el.setAttribute('aria-label',label)
  list()
  paintProfile()
  changeAlbum(!!outsideRoute(),true)
@@ -133,9 +134,18 @@ function translate(){
  if(modal.open)detail()
 }
 $$('.lang').forEach(b=>b.onclick=()=>{ja=1-ja;save('lang',ja?'ja':'en');translate()})
-function dark(isDark){document.documentElement.classList.toggle('dark',isDark);theme.setAttribute('aria-pressed',isDark)}
-theme.onclick=()=>{dark(!document.documentElement.classList.contains('dark'));save('theme',theme.getAttribute('aria-pressed'))}
-dark(get('theme')==='true');translate()
+function updateThemeLabel(){
+ const label=document.documentElement.classList.contains('dark')
+  ? t('Switch to light mode','ライトモードに切り替える')
+  : t('Switch to dark mode','ダークモードに切り替える')
+ theme.setAttribute('aria-label',label)
+ theme.title=label
+}
+theme.onclick=()=>{
+ save('theme',String(document.documentElement.classList.toggle('dark')))
+ updateThemeLabel()
+}
+translate()
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 function nextId(){
  if(!album.length)album=records().map(r=>r[0])
@@ -146,7 +156,10 @@ function nextId(){
 }
 let start=null,chosen=null,finish=null,hoverFrame=0,yaw=0,pitch=0,drag=null
 const stage=$('.machine'),face=stage.querySelector('canvas')
-function refreshMotionLabel(){
+function refreshDrawControls(){
+ // The 3D machine recedes during the reveal. Its fixed dial target must recede too.
+ lever.hidden=busy
+ $('.play').classList.toggle('readyDial',paid&&!busy)
  $('.draw span').textContent=busy?t('Skip reveal','演出をスキップ'):paid?t('Turn the dial','ハンドルを回す'):t('Open a capsule to explore my projects','カプセルを開けてプロジェクトを見る')
 }
 function dispense(source,offset=0){
@@ -155,7 +168,6 @@ function dispense(source,offset=0){
  cancelAnimationFrame(hoverFrame)
  paid=false;chosen=nextId()
  busy=true;drag=null
- source.focus({preventScroll:true})
  const now=performance.now(),duration=1940
  const y0=yaw,p0=pitch
  let frame
@@ -164,10 +176,14 @@ function dispense(source,offset=0){
   busy=false;yaw=0;pitch=0;coinState()
   finish=null
   if(animate)animate(0)
-  if(machineActive(source))openProject(chosen,source,true)
+  if(machineActive(source)){
+   source.focus({preventScroll:true})
+   openProject(chosen,source,true)
+  }
  }
  finish=reveal
- refreshMotionLabel()
+ refreshDrawControls()
+ if(animate&&!reduced.matches)draw.focus({preventScroll:true})
  const tick=time=>{
   const a=Math.max(0,(time-now)/duration)
   if(a>=1||reduced.matches||!animate||modal.open||viewer.open){reveal();return}
@@ -395,7 +411,7 @@ $('#log').onclick=e=>{
 }
 // Profile snapshots are local so opening a preview never contacts a social platform.
 function paintProfile(){
- const card=$('#profileCard'),front=$('#flip'),back=$('#profileBack')
+ const card=$('#profileCard'),front=$('#cardFront'),back=$('#profileBack')
  const active=Boolean(profileKey)
  card.classList.toggle('flipped',active)
  front.inert=active
@@ -439,6 +455,17 @@ function chooseProfile(key){
 for(const btn of $$('.channels button')){
  btn.onclick=()=>chooseProfile(btn.dataset.profile)
 }
+$('#portfolioQR').onclick=()=>{
+ const image=$('#viewer img')
+ image.src=$('#portfolioQR img').src
+ image.alt=t('QR code for Khew Ai Ling’s portfolio','きゅう あい りんのポートフォリオのQRコード')
+ const url=document.createElement('a')
+ url.className='qrLink'
+ url.href='https://ailingkhew.vercel.app/'
+ url.textContent='ailingkhew.vercel.app'
+ $('#caption').replaceChildren(url)
+ viewer.showModal()
+}
 $('#flip').onclick=()=>{chooseProfile('linkedin');$('#profileLink').focus({preventScroll:true})}
 $('#flipBack').onclick=()=>{
  const source=$('.channels [aria-pressed="true"]')
@@ -448,6 +475,50 @@ $('#flipBack').onclick=()=>{
 $('#contact').addEventListener('keydown',e=>{
  if(e.key==='Escape'&&profileKey){e.preventDefault();$('#flipBack').click()}
 })
+// Compose locally. Nothing leaves the page until the visitor chooses an action.
+const contactForm=$('#contactForm'),compose=$('#compose'),hint=$('#sendHint')
+const draftHint=()=>t('Review and send your draft in your email app.','メールアプリで内容を確認して送信してください。')
+$('#writeMe').onclick=()=>{hint.textContent=draftHint();compose.showModal()}
+$('#closeCompose').onclick=()=>compose.close()
+contactForm.oninput=e=>{e.target.setCustomValidity('');hint.textContent=draftHint()}
+function contactDraft(){
+ const fields=Array.from(contactForm.querySelectorAll('input,textarea'))
+ for(const el of fields)el.setCustomValidity(el.value.trim()?'':t('Please fill in this field.','この項目を入力してください。'))
+ if(!contactForm.reportValidity())return
+ const [name,email,subject,message]=fields.map(el=>el.value.trim())
+ const body=[message,'',name,email].join('\n').replace(/\r?\n/g,'\r\n')
+ return {subject,body}
+}
+contactForm.onsubmit=e=>{
+ e.preventDefault()
+ const draft=contactDraft()
+ if(!draft)return
+ const link=$('#draftLink')
+ link.href='mailto:ailingkhew@gmail.com?subject='+encodeURIComponent(draft.subject)+'&body='+encodeURIComponent(draft.body)
+ link.click()
+ link.removeAttribute('href')
+ hint.textContent=t('If no draft opens, copy your message and contact me on LinkedIn.','下書きが開かない場合は、内容をコピーしてLinkedInでお送りください。')
+}
+$('#copyDraft').onclick=async()=>{
+ const draft=contactDraft()
+ if(!draft)return
+ const text=t('Subject','件名')+' — '+draft.subject+'\n\n'+draft.body
+ try{
+  await navigator.clipboard.writeText(text)
+  hint.textContent=t('Copied. Paste into your email app to send.','コピーしました。メールアプリに貼り付けて送信してください。')
+ }catch{
+  const copy=document.createElement('textarea')
+  copy.value=text
+  copy.className='visually-hidden'
+  contactForm.append(copy)
+  copy.select()
+  let copied=false
+  try{copied=document.execCommand('copy')}catch{}
+  copy.remove()
+  $('#copyDraft').focus()
+  hint.textContent=copied?t('Message copied.','コピーしました。'):t('Select the text and copy it manually.','テキストを選択してコピーしてください。')
+ }
+}
 function updateProgress(){
  const total=work[ja].length
  $('#collected').textContent=earned.size
@@ -462,11 +533,10 @@ function coinState(){
  coin.setAttribute('aria-label',t('Insert a free coin','無料コインを入れる'))
  $('#dog').setAttribute('aria-label',t('Open the secret dachshund capsule','ダックスフントのシークレットを開く'))
  $('.tray').classList.toggle('paid',paid)
- $('.play').classList.toggle('readyDial',paid)
  $('.tray label').htmlFor=paid?'lever':'coin'
  $('.tray label').textContent=paid?t('Turn the dial','ハンドルを回す'):t('Insert a coin','コインを入れる')
  $('#message').textContent=paid?t('Turn the handle to reveal a project.','ハンドルを回すと作品が現れます。'):t('Tap or drag a coin to play for free.','タップするか、投入口へドラッグ。何度でも無料で回せます。')
- refreshMotionLabel()
+ refreshDrawControls()
 }
 function turn(source,offset=0){
  if(paying)return

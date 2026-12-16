@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -11,6 +11,7 @@
 <meta property="og:title" content="Khew Ai Ling · Portfolio">
 <meta property="og:description" content="Explore Khew Ai Ling’s projects in applied AI, mechanical engineering, imaging and materials research.">
 <link rel="icon" href="data:,">
+<script>try{if(localStorage.getItem('khew.portfolio.theme')==='false')document.documentElement.classList.remove('dark')}catch{}</script>
 <link rel="stylesheet" href="style.css">
 <link rel="preload" href="assets/caveat.ttf" as="font" type="font/ttf" crossorigin>
 </head>
@@ -25,7 +26,24 @@
 <a href="#activities" aria-label="Activities" data-label="Activities" data-label-ja="活動歴"><img class="charm" width="40" height="40" alt="" aria-hidden="true" src="assets/icon-activities.webp"></a>
 <a href="#contact" aria-label="Contact" data-label="Contact" data-label-ja="連絡先"><img class="charm" width="40" height="40" alt="" aria-hidden="true" src="assets/icon-contact.webp"></a>
 </nav>
-<div class="settings"><button class="lang" lang="ja">日本語</button><button id="theme" aria-label="Switch theme" aria-pressed="false">
+<div class="settings"><button class="lang" lang="ja">日本語</button><button id="theme" aria-label="Switch to light mode">
+<svg class="charm sun" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false">
+ <defs>
+  <radialGradient id="sunPearl" cx=".33" cy=".23" r=".8">
+   <stop stop-color="#fff2f9"/><stop offset=".4" stop-color="#ffb9da"/><stop offset=".8" stop-color="#df80b2"/><stop offset=".93" stop-color="#bd77ab"/><stop offset="1" stop-color="#f0acd1"/>
+  </radialGradient>
+  <linearGradient id="sunRim" x1=".32" y1="0" x2=".67" y2="1">
+   <stop stop-color="white"/><stop offset=".57" stop-color="#f8bfdc"/><stop offset="1" stop-color="#b48ccd"/>
+  </linearGradient>
+  <radialGradient id="sunRay" cx=".36" cy=".27" r=".78">
+   <stop stop-color="#f7e6ff"/><stop offset=".48" stop-color="#d1aff1"/><stop offset=".89" stop-color="#9e79cb"/><stop offset="1" stop-color="#b994d6"/>
+  </radialGradient>
+  <rect id="ray" x="17.5" y="1" width="5" height="6.6" rx="2.5" fill="url(#sunRay)"/>
+ </defs>
+ <g><use href="#ray"/><use href="#ray" transform="rotate(45 20 20)"/><use href="#ray" transform="rotate(90 20 20)"/><use href="#ray" transform="rotate(135 20 20)"/><use href="#ray" transform="rotate(180 20 20)"/><use href="#ray" transform="rotate(225 20 20)"/><use href="#ray" transform="rotate(270 20 20)"/><use href="#ray" transform="rotate(315 20 20)"/></g>
+ <circle cx="20" cy="20" r="10.6" fill="url(#sunPearl)" stroke="url(#sunRim)" stroke-width=".9"/>
+ <path d="M13.4 16.3Q15 13.4 18.2 13" fill="none" stroke="#fff" opacity=".8" stroke-linecap="round" stroke-width="1.8"/>
+</svg>
 <img class="charm" width="40" height="40" alt="" aria-hidden="true" src="assets/icon-moon.webp"></button></div>
 </header>
 <main>
@@ -153,13 +171,24 @@
    <button type="button" data-profile="github" aria-controls="profileCard" aria-pressed="false"><img src="assets/profile-github.webp" alt=""><span>GitHub</span><small>@Airinggg</small></button>
    <button type="button" data-profile="instagram" aria-controls="profileCard" aria-pressed="false"><img src="assets/profile-instagram.webp" alt=""><span>Instagram</span><small>@q.eirene</small></button>
   </div>
+  <button class="primary" type="button" id="writeMe" aria-haspopup="dialog" aria-controls="compose">
+   <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m3 7 7.5 5.5q1.5 1 3 0L21 7"/></svg>
+   <span data-ja="お問い合わせ">Contact me</span>
+  </button>
  </div>
  <div class="business" id="profileCard">
-  <button id="flip" type="button" class="paper front" aria-controls="profileBack">
+  <div id="cardFront" class="paper front">
+   <button id="flip" type="button" aria-controls="profileBack">
    <strong>Khew Ai Ling</strong><span>きゅう　あい　りん</span>
    <span class="school" data-ja="豊橋技術科学大学">Toyohashi University of Technology</span>
    <small data-ja="プロフィールを見る">View profile</small>
-  </button>
+   </button>
+   <button type="button" id="portfolioQR" aria-haspopup="dialog" aria-controls="viewer">
+    <img src="assets/portfolio-qr.webp" width="444" height="444" alt="">
+    <span data-ja="ポートフォリオ QR">Portfolio QR</span>
+    <span class="visually-hidden" data-ja="QRコードを拡大">Enlarge QR code</span>
+   </button>
+  </div>
   <div id="profileBack" class="paper back" inert aria-hidden="true">
    <div class="profileInfo" aria-live="polite" aria-atomic="true">
     <div class="identity"><img id="profilePhoto" alt="" width="80" height="80"><div><span id="networkName"></span><h3 id="profileName"></h3></div></div>
@@ -171,6 +200,24 @@
  </div>
 </section>
 </main>
+<dialog id="compose" aria-labelledby="composeTitle" aria-describedby="sendHint">
+ <form id="contactForm" method="dialog">
+  <div class="composeHead">
+   <h2 id="composeTitle" data-ja="お問い合わせ">Contact me</h2>
+   <button id="closeCompose" type="button" autofocus><span class="visually-hidden" data-ja="閉じる">Close</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M4 4L16 16M4 16L16 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <label><span data-ja="お名前">Name</span><input id="senderName" name="sender" required autocomplete="name" maxlength="100"></label>
+  <label><span data-ja="メールアドレス">Email</span><input type="email" id="senderEmail" name="email" required autocomplete="email" maxlength="254"></label>
+  <label class="subjectField"><span data-ja="件名">Subject</span><input name="subject" id="subject" required maxlength="160"></label>
+  <label class="messageField"><span data-ja="メッセージ">Message</span><textarea id="mailText" name="message" required rows="4"></textarea></label>
+  <p id="sendHint" role="status" data-ja="メールアプリで内容を確認して送信してください。">Review and send your draft in your email app.</p>
+  <div class="mailActions">
+   <button type="button" id="copyDraft" data-ja="内容をコピー">Copy message</button>
+   <button class="visit" type="submit" data-ja="メールアプリを開く">Open email app</button>
+  </div>
+  <a id="draftLink" hidden></a>
+ </form>
+</dialog>
 <dialog id="details" aria-labelledby="name"><div class="toolbar"><button id="return"></button><button class="lang" lang="ja">日本語</button></div><article></article></dialog>
 <dialog id="viewer" aria-labelledby="caption"><button id="close" autofocus>×</button><img alt=""><p id="caption"></p></dialog>
 <script src="data.js"></script><script src="activities.js"></script><script src="figures.js"></script><script src="app.js"></script>
