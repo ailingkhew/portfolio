@@ -249,12 +249,12 @@ function galleryCards(outside){
   const brush=t('Calligraphy','書道'),japan=t('Japan','日本')
   const modeling=t('Makeup modeling','メイクモデル'),malaysia=t('Malaysia','マレーシア')
   return [
-   {file:'makeup-portrait',position:'34%',label:t('The finished look','メイクの仕上がり'),title:modeling,result:malaysia,
-    alt:t('Posing in white gloves with soft pink makeup','淡いピンクのメイクで、白い手袋を頬に添えた一枚'),
-    text:t('When I’m back home, I sometimes model for makeup artists.','マレーシアに帰ると、メイクモデルをすることもあります。')},
    {file:'makeup-studio',position:'46%',label:t('Behind the scenes','撮影の裏側'),title:modeling,result:malaysia,
     alt:t('Holding a camera in the studio mirror, wearing a green scarf','緑のスカーフを巻いて、スタジオの鏡の前でカメラを構える私'),
     text:t('A mirror selfie from the makeup chair, studio lights and all.','メイク台の鏡越しに、スタジオの照明も一緒に写してみました。')},
+   {file:'makeup-portrait',position:'34%',label:t('The finished look','メイクの仕上がり'),title:modeling,result:malaysia,
+    alt:t('Posing in white gloves with soft pink makeup','淡いピンクのメイクで、白い手袋を頬に添えた一枚'),
+    text:t('When I’m back home, I sometimes model for makeup artists.','マレーシアに帰ると、メイクモデルをすることもあります。')},
    {file:'calligraphy-practice',position:'32%',label:t('Brush practice','筆の練習'),title:brush,result:malaysia,
     alt:t('Writing with a brush on paper spread across the floor','床に広げた紙に筆で文字を書く私'),
     text:t('I first picked up a brush in primary school and have practiced calligraphy ever since.','マレーシアで小学生の頃に習い始めた書道を、今も続けています。')},
