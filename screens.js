@@ -1,0 +1,203 @@
+// Navigation uses plain hash links so the current chapter can be opened directly.
+const pages = [...document.querySelectorAll('main>section')]
+const position = {projects:0,activities:0,about:0,details:0}
+let current,scheduled=0,lastCategory=0,lastChapter=0
+const labels = (en,jp)=>document.documentElement.lang==='ja'?jp:en
+const chapterMenu=document.createElement('select')
+chapterMenu.id='activityMenu'
+$('#activities h2').after(chapterMenu)
+chapterMenu.onchange=()=>{ $('#chapters').children[chapterMenu.selectedIndex].click();chapterMenu.focus() }
+
+function pager(section){
+ const box=document.createElement('div')
+ box.className='pager'
+ box.innerHTML='<button class="prev"></button><select></select><button class="next"></button><span role="status"></span>'
+ section.append(box)
+ return box
+}
+const decks={}
+for(const key of ['projects','activities','about','details'])decks[key]=pager($('#'+key))
+
+const about=$('#about'), bio=about.firstElementChild, jobs=$('.jobs')
+const aboutContent=document.createElement('div')
+aboutContent.id='bio'
+about.prepend($('#about .chapterLogo'))
+about.append(aboutContent,decks.about)
+const skills=document.createElement('div')
+skills.append(bio.children[3],bio.children[4])
+const biography=document.createElement('div')
+biography.className='bioIntro'
+biography.append(bio,skills)
+const roleTitle=jobs.querySelector('h3')
+const roles=[...jobs.querySelectorAll('div')]
+const aboutCards=[biography,jobs]
+aboutContent.append(...aboutCards)
+
+function adaptAbout(){
+ const compact=innerHeight<720 || innerWidth<=1100
+ const area=$('#bio')
+ if(area.dataset.layout===(compact?'compact':'wide'))return
+ area.dataset.layout=compact?'compact':'wide'
+ if(compact){
+   area.replaceChildren(bio,skills,...roles)
+   roles.forEach(el=>el.classList.add('role'))
+   roles[0].prepend(roleTitle)
+ }else{
+   biography.append(bio,skills)
+   roles.forEach(el=>el.classList.remove('role'))
+   jobs.replaceChildren(roleTitle,...roles)
+   area.replaceChildren(...aboutCards)
+ }
+}
+
+function splitDetails(){
+ if(!modal.open||!$('article #name'))return
+ const article=$('article'), text=article.firstElementChild, photo=text.nextElementSibling
+ let heading=$('#projectTitle')
+ if(!heading){heading=document.createElement('div');heading.id='projectTitle';article.before(heading)}
+ heading.replaceChildren(text.querySelector('.meta'),text.querySelector('h2'))
+ const parts=[]
+ let piece
+ for(const node of [...text.children]){
+  if(node.tagName==='H3'||node.classList.contains('actions')||node.id==='jump'||!piece){
+   if(node.classList.contains('actions')&&!node.children.length)continue
+   piece=document.createElement('div');piece.className='piece'
+   parts.push(piece)
+  }
+  piece.append(node)
+ }
+ const summary=document.createElement('div')
+ summary.id='facts'
+ summary.append(...parts)
+ article.replaceChildren(summary)
+ if(photo) article.append(photo)
+}
+function adaptDetail(){
+ const art=$('article'),facts=$('#facts')
+ if(!facts)return
+ const visual=art.querySelector('.evidence,.keepsake')
+ if(visual){
+  if(innerWidth<760||innerHeight<470){
+   if(visual.parentNode!==facts)facts.append(visual)
+  }else if(visual.parentNode!==art){visual.hidden=false;art.append(visual)}
+ }
+}
+function itemTitle(node){
+ const label=node.querySelector('h4,strong,h3,a')||node
+ return label.textContent.trim().replace('↗','').slice(0,80)
+}
+function paginate(key,container,cols=1){
+ const deck=decks[key],nodes=[...container.children].filter(n=>n.tagName!=='H3')
+ if(!nodes.length)return
+ const [prev,menu,next,status]=deck.children
+ deck.hidden=false
+ const gap=parseFloat(getComputedStyle(container).rowGap)||0
+ const count=nodes.length
+ const point=Math.min(position[key],count-1)
+ // Measure each row in its final column size. A very tall record remains readable at large zoom.
+ const measure=()=>{
+  nodes.forEach(n=>n.hidden=false)
+  const available=container.clientHeight - parseFloat(getComputedStyle(container).paddingBlockStart) - parseFloat(getComputedStyle(container).paddingBlockEnd)
+  const heights=nodes.map(n=>Math.ceil(n.getBoundingClientRect().height))
+  const groups=[]
+  let used=0,row=[]
+  for(let i=0;i<count;i+=cols){
+   const size=Math.max(...heights.slice(i,i+cols))
+   if(row.length && used+gap+size>available){groups.push(row);row=[];used=0}
+   if(row.length)used+=gap
+   used+=size
+   for(let j=i;j<Math.min(i+cols,count);j++)row.push(j)
+  }
+  if(row.length)groups.push(row)
+  return groups
+ }
+ deck.hidden=true
+ let groups=measure()
+ if(groups.length>1){deck.hidden=false;groups=measure()}
+ const at=Math.max(0,groups.findIndex(g=>g.includes(point)))
+ const visible=groups[at]
+ nodes.forEach((n,i)=>n.hidden=!visible.includes(i))
+ position[key]=point
+ prev.textContent=labels('← Prev','← 前へ')
+ next.textContent=labels('Next →','次へ →')
+ const jump=labels('Jump to','選択')
+ const title=key==='projects'?labels('Find project','作品を選ぶ'):key==='activities'?labels('Find activity','活動を選ぶ'):labels('Jump to','項目を選ぶ')
+ const names=nodes.map(n=>n.id==='jump'?n.textContent:n.classList.contains('evidence')?labels('Photo','写真'):n.classList.contains('keepsake')?labels('Miniature','ミニチュア'):itemTitle(n))
+ menu.replaceChildren(new Option(title,'',true,true),...names.map((s,i)=>new Option(s||jump,i)))
+ menu.options[0].disabled=true
+ menu.setAttribute('aria-label',title)
+ const show=(p,focus=false)=>{
+  position[key]=p
+  paginate(key,container,cols)
+  container.scrollTop=0
+  if(focus&&nodes[p].matches('button,a'))nodes[p].focus({preventScroll:true})
+  if(!reduced.matches)container.animate([{opacity:.46,transform:'translateX(6px)'},{opacity:1,transform:'none'}],{duration:190,easing:'ease-out'})
+ }
+ menu.onchange=()=>show(Number(menu.value),true)
+ prev.onclick=()=>show(groups[(at+groups.length-1)%groups.length][0])
+ next.onclick=()=>show(groups[(at+1)%groups.length][0])
+ prev.disabled=next.disabled=groups.length<2
+ status.textContent=visible.map(i=>names[i]).join(' · ')
+}
+function layout(){
+ if(!current)return
+ if(lastCategory!==category){position.projects=0;lastCategory=category}
+ if(lastChapter!==chapter){position.activities=0;lastChapter=chapter}
+ if(current.id==='projects')paginate('projects',$('#grid'),innerHeight<=530&&innerWidth>=480?2:innerWidth>=950?3:innerWidth>=751?2:1)
+ if(current.id==='activities'){
+  chapterMenu.setAttribute('aria-label',labels('Activity category','活動カテゴリー'))
+  chapterMenu.replaceChildren(...chapters().map(([label,items],i)=>new Option(label+' ('+items.length+')',i,i===chapter,i===chapter)))
+  paginate('activities',$('#log'))
+ }
+ if(current.id==='about'){
+  adaptAbout()
+  paginate('about',aboutContent,aboutContent.dataset.layout==='wide'?2:1)
+ }
+ if(modal.open){
+  splitDetails();adaptDetail()
+  if($('#facts'))paginate('details',$('#facts'))
+ }
+}
+function relayout(){
+ cancelAnimationFrame(scheduled)
+ scheduled=requestAnimationFrame(layout)
+}
+function go(focus=true){
+ const next=pages.find(s=>s.id===location.hash.slice(1))||hero
+ if(current!==next){
+  if(modal.open)modal.close()
+  if(viewer.open)viewer.close()
+  current=next
+  for(const page of pages)page.hidden=page!==current
+  for(const a of $$('header a')){
+   if(a.hash==='#'+current.id)a.setAttribute('aria-current','page')
+   else a.removeAttribute('aria-current')
+  }
+  if(focus&&!reduced.matches)current.animate([{opacity:.4,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:265,easing:'ease-out'})
+ }
+ layout()
+ if(focus)current.focus({preventScroll:true})
+}
+window.addEventListener('hashchange',()=>go())
+window.addEventListener('resize',relayout)
+window.visualViewport?.addEventListener('resize',relayout)
+document.fonts.ready.then(relayout)
+document.addEventListener('click',e=>{
+ const link=e.target.closest('a[href^="#"]')
+ if(link&&link.hash===location.hash)go()
+ if(e.target.closest('button,select'))relayout()
+})
+document.addEventListener('keydown',e=>{
+ if(viewer.open||e.defaultPrevented||e.target.matches('select,input,#lever'))return
+ if(!['ArrowLeft','ArrowRight'].includes(e.key))return
+ const dir=e.key==='ArrowLeft'?'prev':'next'
+ const deck=decks[modal.open?'details':current.id]
+ if(deck&&!deck.hidden){e.preventDefault();deck.querySelector('.'+dir).click()}
+ else if(!modal.open&&current.id==='photos'){e.preventDefault();$('#'+dir+'Photo').click()}
+})
+const dialogUpdates=new MutationObserver(()=>{if(modal.open){splitDetails();layout()}})
+dialogUpdates.observe(modal,{attributes:true,attributeFilter:['open']})
+const textUpdates=new MutationObserver(()=>{if(modal.open&&$('article #name'))layout()})
+textUpdates.observe($('article'),{childList:true})
+modal.addEventListener('close',()=>{position.details=0;relayout()})
+go(!!location.hash)

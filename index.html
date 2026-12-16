@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Khew Ai Ling (Irene) — Mechanical engineering, AI and materials research at Toyohashi University of Technology.">
+<title>Khew Ai Ling · Portfolio</title>
+<meta name="application-name" content="Khew Ai Ling">
+<meta property="og:site_name" content="Khew Ai Ling">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Khew Ai Ling · Portfolio">
+<meta property="og:description" content="Explore Khew Ai Ling’s projects in applied AI, mechanical engineering, imaging and materials research.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg transform='rotate(-38 32 32)'%3E%3Crect x='2' y='15' width='60' height='34' rx='17' fill='%23ffd2e4'/%3E%3Cpath d='M31 15H19a17 17 0 0 0 0 34h12Z' fill='%23a679c7'/%3E%3Cpath d='M15 23H46' stroke='white' opacity='.6' stroke-width='4' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" href="assets/caveat.ttf" as="font" type="font/ttf" crossorigin>
+</head>
+<body>
+<a class="skip" href="#projects" data-ja="プロジェクトへ移動">Skip to projects</a>
+<header>
+<a class="brand" href="#home"><i class="pill" aria-hidden="true"></i><span class="visually-hidden" data-ja="ホーム">Home</span></a>
+<nav aria-label="Portfolio"><a href="#projects" data-ja="プロジェクト">Projects</a><a href="#photos" data-ja="写真">Photos</a><a href="#activities" data-ja="活動歴">Activities</a><a href="#about" data-ja="自己紹介">About</a><a href="#contact" data-ja="連絡先">Contact</a></nav>
+<div class="settings"><button class="lang" lang="ja">日本語</button><button id="theme" aria-label="Switch theme" aria-pressed="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg></button></div>
+</header>
+<main>
+<section id="home" tabindex="-1"><div class="room" aria-hidden="true"><div class="floor"></div><div class="orbit"></div></div>
+<div class="intro">
+<div class="hello"><button id="portrait" class="photo"><img width="960" height="1280" src="assets/about-portrait.webp" alt="Khew Ai Ling" /></button><div>
+<span class="hand" data-ja="あいりんです！">Hi, I’m Irene!</span>
+<svg width="51" height="22" viewBox="0 0 51 22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M49 5Q26 29 3 4m0 0 1 12M3 4l14 1"/></svg></div></div>
+<h1 data-ja="きゅう　あい　りん">Khew Ai Ling</h1>
+<p class="lead" data-ja="豊橋技術科学大学で機械工学を学びながら、AIの応用、画像処理、半導体材料の研究に取り組んでいます。">I study mechanical engineering at <strong>Toyohashi University of Technology</strong> and work on applied AI, imaging and semiconductor materials.</p>
+<div class="actions"><a class="primary" href="#projects"><span data-ja="プロジェクト一覧">View all projects</span> →</a>
+<a class="line" href="#activities" data-ja="活動歴・受賞歴">Activities & awards</a></div>
+</div>
+<div class="play"><div class="plinth" aria-hidden="true"></div>
+<div class="machine">
+<img src="assets/fallback.webp" width="960" height="1104" alt="" id="fallback">
+<canvas hidden aria-hidden="true"></canvas>
+<button id="dog" aria-label="Secret capsule"></button><button id="lever" aria-label="Open a capsule"></button>
+</div>
+<div class="playbar"><button class="draw"><i aria-hidden="true">↻</i><span data-ja="カプセルを開ける">Open a capsule</span></button><span class="hint" data-ja="左右にドラッグして回転">Drag to rotate</span></div>
+</div>
+<aside class="tray">
+
+<h2 data-ja="コインを入れる">Insert a coin</h2>
+<button id="coin" type="button"><span class="dish" aria-hidden="true"><span class="token">
+<svg viewBox="0 0 112 112" focusable="false" aria-hidden="true">
+<defs>
+ <linearGradient id="silver" x1=".18" y1=".08" x2=".74" y2="1">
+  <stop stop-color="#ffffff"/><stop offset=".23" stop-color="#e1cce2"/><stop offset=".39" stop-color="#fdfefe"/><stop offset=".67" stop-color="#c2a4cc"/><stop offset=".87" stop-color="#f7fbff"/><stop offset="1" stop-color="#e4cee5"/>
+ </linearGradient>
+ <linearGradient id="rim" x1=".08" y1=".03" x2="1" y2=".86">
+  <stop stop-color="#9cafd0"/><stop offset=".16" stop-color="#f4fbff"/><stop offset=".42" stop-color="#a48fb8"/><stop offset=".7" stop-color="#ffe2f5"/><stop offset=".92" stop-color="#9b80b3"/><stop offset="1" stop-color="#c2d6ed"/>
+ </linearGradient>
+ <linearGradient id="enamel" x1=".25" y1="0" x2=".78" y2="1">
+  <stop stop-color="#ffe4ec"/><stop offset=".58" stop-color="#fff6fa"/><stop offset="1" stop-color="#e5d7ff"/>
+ </linearGradient>
+ <linearGradient id="paw" x1=".3" y1="0" x2=".6" y2="1">
+  <stop stop-color="#d38eb4"/><stop offset="1" stop-color="#975da2"/>
+ </linearGradient>
+</defs>
+<circle cx="56" cy="58" r="51" fill="url(#rim)" stroke="#94aac7"/>
+<circle cx="56" cy="53" r="50" fill="url(#silver)" stroke="#f7fcff" stroke-width="1.6"/>
+<circle cx="56" cy="53" r="42" fill="url(#enamel)" stroke="url(#rim)" stroke-width="2.5"/>
+<path d="M21 37 A39 39 0 0 1 73 19" fill="none" stroke="white" stroke-linecap="round" stroke-width="2.5" opacity=".86"/>
+<g fill="url(#paw)" stroke="#a3699f" stroke-width="1" transform="rotate(-12 56 53)">
+ <ellipse cx="34" cy="48" rx="6" ry="8.1" transform="rotate(-28 34 48)"/>
+ <ellipse cx="47.5" cy="37" rx="6.5" ry="9" transform="rotate(-10 47.5 37)"/>
+ <ellipse cx="64.5" cy="37" rx="6.5" ry="9" transform="rotate(10 64.5 37)"/>
+ <ellipse cx="78" cy="48" rx="6" ry="8.1" transform="rotate(28 78 48)"/>
+ <path d="M56 50 C49 50 46 56 40 63 C35 70 39 78 46 77 C50 77 52 75 56 75 C60 75 62 77 66 77 C73 78 77 70 72 63 C66 56 63 50 56 50Z"/>
+</g>
+</svg>
+</span></span></button>
+<p id="message" aria-live="polite"></p>
+<a href="#projects" class="line" id="progress"></a>
+</aside>
+</section>
+<section id="projects" tabindex="-1">
+<div class="sectionTop"><h2 class="chapterLogo"><svg viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke="#6b457e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15h13l5 5h24v18a6 6 0 0 1-6 6H11a6 6 0 0 1-6-6z" fill="#e5c6f5"/><path d="M6 23h40l-3 15a5 5 0 0 1-5 4H12a5 5 0 0 1-5-4z" fill="#fff2fb"/><path d="M36 6v12m-6-6h12M18 31h12"/></svg><span class="visually-hidden" data-ja="プロジェクト">Projects</span></h2><div class="filters"></div></div>
+<div class="collectionBar"><p id="collected"></p><button class="line" id="postcard" data-ja="記念カードを保存 ↓">Save my collection ↓</button></div><div id="grid"></div><div id="list"></div>
+</section>
+<section id="photos" tabindex="-1">
+<div class="photoStory">
+<h2 class="chapterLogo"><svg viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke="#6b457e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="40" height="31" rx="7" fill="#ffe4ef"/><path d="m16 12 3-5h13l4 5"/><circle cx="26" cy="28" r="10" fill="#cab6e9"/><circle cx="23" cy="25" r="3" fill="#fff" stroke="none"/><path d="M38 18h2"/></svg><span class="visually-hidden" data-ja="カプセルの裏側">Behind the capsules</span></h2><div id="legend" aria-live="polite"></div>
+<button id="expand" class="line" data-ja="画像を拡大">View full image</button></div>
+<div class="gallery">
+<div class="sleeves"></div>
+<div class="deckControls"><button id="prevPhoto" aria-label="Previous photo">←</button><span id="counter" role="img" aria-live="polite"></span><button id="nextPhoto" aria-label="Next photo">→</button></div>
+</div>
+</section>
+<section id="about" tabindex="-1">
+<div><h2 class="chapterLogo"><svg viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke="#6b457e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="8" width="38" height="37" rx="12" fill="#ffe4f1"/><circle cx="26" cy="22" r="7" fill="#fffafd"/><path d="M13 41c2-14 24-14 26 0" fill="#d9c5f7"/><path d="M40 4v10m-5-5h10"/></svg><span class="visually-hidden" data-ja="自己紹介">About Irene</span></h2><h3>Khew Ai Ling · きゅう　あい　りん</h3>
+<p data-ja="マレーシア政府の奨学金を受け、豊橋技術科学大学で機械工学を学んでいます。材料保証研究室では酸化ガリウム薄膜の電析を研究しています。">I’m a Malaysian government scholar studying mechanical engineering at Toyohashi University of Technology. My research at the Material Assessment Laboratory explores how to make gallium oxide thin films by electrodeposition.</p>
+<a href="https://ma.me.tut.ac.jp/" target="_blank" rel="noopener" class="line" data-ja="材料保証研究室 ↗">Material Assessment Laboratory ↗</a>
+<h3 data-ja="スキル">Skills</h3>
+<p>Python · TypeScript · React · FastAPI<br>SOLIDWORKS · Arduino<br>FESEM · XRD · EDS · FTIR</p></div>
+<div class="jobs"><h3 data-ja="主な経歴">Selected experience</h3>
+<div><small data-ja="2026年10月〜">Since October 2026</small><strong data-ja="AIエンジニアインターン · AIONA株式会社">AI Engineer Intern · AIONA</strong><span data-ja="リサーチチームでREVYの改善に向けた研究開発を担当。">Research and development for REVY.</span></div>
+<div><small data-ja="2026年9月〜">Since September 2026</small><strong data-ja="学生リサーチアシスタント・教材制作">Student Research Assistant &amp; Educational Content Creator</strong><span data-ja="豊橋技術科学大学">Toyohashi University of Technology</span></div>
+<div><small data-ja="2025年4月〜">Since April 2025</small><strong data-ja="豊橋わかば議会 議員">Youth Parliament Member · Toyohashi Wakaba Council</strong><span data-ja="縁サポート委員会で地域団体と若者をつなぐ施策を共同提案。">I helped the Enishi Support Committee propose a way to match young volunteers with community groups.</span></div></div>
+</section>
+<section id="activities" tabindex="-1">
+
+<h2 class="chapterLogo"><svg viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke="#6b457e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m16 30-5 15 10-4 5 6 4-15m5-3 6 15-9-3-5 6" fill="#e4c8f1"/><circle cx="26" cy="21" r="16" fill="#ffdfed"/><path d="m26 10 3.4 7 7.6 1.1-5.5 5.4 1.3 7.6-6.8-3.6-6.8 3.6 1.3-7.6-5.5-5.4 7.6-1.1Z" fill="#fffafd" stroke-width="2"/></svg><span class="visually-hidden" data-ja="活動歴・受賞歴">Activities & awards</span></h2>
+<div class="recordLayout"><div id="chapters"></div><div id="log"></div></div>
+</section>
+<section id="contact" tabindex="-1"><div><h2 class="chapterLogo"><svg viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke="#6b457e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="12" width="44" height="31" rx="7" fill="#f4e9fc"/><path d="m6 16 20 15 20-15M7 40l12-13m14 0 12 13"/><path d="M26 33C22 30 14 25 18 20c2-3 6-2 8 1 2-3 6-4 8-1 4 5-4 10-8 13Z" fill="#ffb7d6"/></svg><span class="visually-hidden" data-ja="連絡先">Contact</span></h2><div class="actions"><a class="primary" href="https://www.linkedin.com/in/khew-ai-ling-b094833b4/" target="_blank" rel="noopener" data-ja="LinkedInで連絡 ↗">Contact on LinkedIn ↗</a><a href="https://github.com/airin421" class="line" target="_blank" rel="noopener">GitHub ↗</a><a class="line" href="#home" data-ja="マシンに戻る">Back to machine</a></div></div><button class="business" id="flip"><span class="paper front"><i class="pill"></i><strong>Khew Ai Ling</strong><span>きゅう　あい　りん</span><small data-ja="裏面を見る ↻">Turn over ↻</small></span><span class="paper back"><strong data-ja="豊橋技術科学大学">Toyohashi University of Technology</strong><span data-ja="機械工学 ・ 応用AI ・ 材料研究">Mechanical engineering · AI · Materials</span><small data-ja="表面を見る ↻">Turn back ↻</small></span></button></section>
+</main>
+<dialog id="details" aria-labelledby="name"><div class="toolbar"><button id="return"></button><button class="lang" lang="ja">日本語</button></div><article></article></dialog>
+<dialog id="viewer" aria-labelledby="caption"><button id="close" autofocus>×</button><img alt=""><p id="caption"></p></dialog>
+<script src="data.js"></script><script src="activities.js"></script><script src="figures.js"></script><script src="app.js"></script>
+<script defer src="assets/three.min.js"></script><script defer src="toys.js"></script><script defer src="machine.js"></script>
+<script src="screens.js"></script>
+</body></html>

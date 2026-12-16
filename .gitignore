@@ -1,0 +1,21 @@
+# Local builds and development tools
+/Khew-Ai-Ling.html
+/node_modules/
+/dist/
+/coverage/
+/test-results/
+/playwright-report/
+*.log
+*.zip
+
+# Machine-specific files and private material
+.DS_Store
+._*
+Thumbs.db
+.idea/
+.vscode/
+.env*
+.vercel/
+*.pem
+*.key
+*.docx

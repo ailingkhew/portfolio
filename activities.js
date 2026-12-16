@@ -1,0 +1,50 @@
+// Entry fields: date or status, title, first-person summary, optional project ID or evidence link.
+function chapters(){
+ const bi=t
+ return [
+ [bi("Research achievements","研究業績"),[
+ [bi("Oral presentation · 2026.10.22","口頭発表 · 2026.10.22"),"ICMEA 2026",bi("I gave an oral presentation in Kocaeli, Türkiye, on near-neutral aqueous electrodeposition of Al–O thin films.","トルコ・コジャエリで「Near-neutral aqueous electrodeposition of Al–O thin films」を口頭発表しました。")],
+ [bi("Oral presentation · 2026","口頭発表 · 2026"),"ICMSM 2026",bi("I gave an oral presentation at the 7th International Conference on Materials Science and Manufacturing.","第7回材料科学・製造国際会議（ICMSM 2026）で口頭発表を行いました。")],
+ [bi("Undergraduate research","学部研究"),bi("Al–O thin films","Al–O薄膜"),bi("I formed Al–O films on FTO-coated substrates from a near-neutral solution. The composition, formation mechanism and electrical properties still need investigation.","中性付近の水溶液からFTO被覆基板上にAl–O薄膜を形成しました。組成や形成機構、電気特性は引き続き評価が必要です。")],
+ [bi("Manuscript submitted","論文投稿中"),"Materials Today Chemistry",bi("I ran experiments and wrote part of a related oxide-film manuscript as second author. Publication is pending.","関連する酸化物薄膜の研究で実験と論文の一部執筆を担当し、第二著者として投稿しました。採否は未定です。")],
+ ["2026.04",bi("Ga–O deposition","Ga–O薄膜の電析"),bi("I began studying solution-based electrochemical film formation and materials characterization at Toyohashi University of Technology.","豊橋技術科学大学で、新しい溶液プロセスによるGa–O薄膜の電気化学形成設計と材料評価に取り組み始めました。"),8],
+ ["2025.10",bi("SPring-8 micro-CT data","SPring-8のマイクロCTデータ"),bi("Using scans collected by my lab, I compared Pix2Pix, U-Net and PatchGAN to examine when generated images introduce unsupported structures.","研究室が測定した画像を使い、Pix2Pix、U-Net、PatchGANを比較し、生成画像の幻覚と科学的忠実性を評価しました。"),6],
+ [bi("Proposed · 2027–29","研究計画 · 2027〜29"),bi("A semi-automated thin-film lab","半自動製膜ラボの構想"),bi("For my master’s research, I plan to study how the films form and test a system that suggests the next experiment for a researcher to review.","修士課程では、膜の形成機構を調べ、AIが次の実験条件を提案し研究者が確認する半自動システムを検証する計画です。")]
+ ]],
+ [bi("Hackathons","ハッカソン・開発"),[
+ [bi("First prize · 2026","最優秀賞 · 2026"),"Kurasu AI · Impact Kyoto",bi("Abdul Ali and I built a mobile assistant to help residents and visitors navigate everyday tasks in Japan.","Abdul Aliさんと、日本での日常生活を支援するモバイルアシスタントを共同開発しました。"),2],
+ [bi("Team entry · 2026","チーム応募 · 2026"),bi("RakuWalk · Tokyo Open Data Hackathon","RakuWalk · 東京オープンデータハッカソン"),bi("Our five-person team compared time, shade and indoor options for walking on hot days.","暑い日の徒歩ルートを、所要時間や日陰、屋内の利用で比較できるサービスを5人で試作しました。"),0],
+ [bi("Team prototype","チーム試作"),"gbrainOpt · Transpose Hackathon",bi("At Ritsumeikan University, my team prototyped a way to turn expert know-how into steps AI can follow and assess them against real work outcomes.","立命館大学で、熟練者のノウハウをAIが実行できる手順に整理し、業務成果で評価する仕組みをチームで試作しました。"),"https://www.compiled.sh/articles/gstack-x-gbrain-hackathon-2",bi("Event article","イベント記事")],
+ [bi("Concept · 2026","構想 · 2026"),"Mamoroom · OpenAI Codex Student Builder Fest",bi("I took part in the hackathon and developed the concept for a conversational guide for parents.","ハッカソンに参加し、会話を通じて子育てを支援するナビゲーターを構想しました。")],
+ [bi("Special award · 2025","特別賞 · 2025"),bi("AirBrush · iCAN Japan preliminary round","AirBrush · iCAN日本予選"),bi("I helped develop an assistive calligraphy prototype with Team Zenith. We received the Challenge Division Special Award.","Team Zenithで上肢に障害のある方のための書道支援機器の開発に参加し、チャレンジ部門特別賞を受賞しました。"),4]
+ ]],
+ [bi("Programs & press","プログラム・掲載"),[
+ [bi("Selected · 2026.10","選抜 · 2026.10"),"LLMATCH Season 5",bi("I joined the University of Tokyo’s Matsuo-Iwasawa Laboratory program to study large language models and explore their use in lab automation.","東京大学松尾・岩澤研究室のプログラムに選抜され、大規模言語モデルの基礎と応用を学び、研究自動化への活用を検討しています。")],
+ ["2026.08–10","Tako · STAPS Summer 2026",bi("During STATION Ai’s student entrepreneurship program, I interviewed small businesses in Toyohashi. Our team reached the final pitch and received the STAPS Special Prize.","STATION Aiの学生起業家育成プログラムで豊橋の中小企業にヒアリングを行い、チームで最終ピッチに進み、STAPS Special Prizeを受賞しました。"),1],
+ ["2026.10.15",bi("Higashi Aichi Shimbun","東愛知新聞"),bi("The newspaper featured my experience combining engineering with early work on a business idea.","大学での学びと技術・ビジネス活動、起業準備について取材を受けました。"),"https://higashiaichi.jp/news/detail.php?id=28069",bi("Read the feature","記事を読む")],
+ [bi("Member · 2026.05","メンバー · 2026.05"),bi("Google AI Student Community","Google AI学生コミュニティ"),bi("I shared Gemini examples on campus. In Google Japan’s Gemini in Chrome program, I was a top 10 finalist and received the Google Award. I was also invited to give a lightning talk in Shibuya.","学内でGeminiの活用例を紹介しました。Google Japanの「Gemini in Chrome」でトップ10ファイナリストに選ばれ、Google賞を受賞。渋谷オフィスでのライトニングトークにも招待されました。")],
+ [bi("Startup exchange","起業家交流"),"Tokyo Innovation Base",bi("I listened to pitches by Singaporean startups and spoke directly with the founders about reaching customers.","シンガポールのスタートアップによるピッチを聴き、創業者と顧客への技術の届け方について意見交換しました。")],
+ ["2020",bi("Mountain City Map · Ipoh","山城人文地图 · イポー"),bi("I helped create and edit a collection of fifteen essays about the city of Ipoh.","イポーの街を題材にした15編のエッセイ集の制作・編集に参加しました。")]
+ ]],
+ [bi("Community","地域・交流"),[
+ [bi("Youth member · 2025.04","若者議員 · 2025.04"),bi("Toyohashi Wakaba Council","豊橋わかば議会"),bi("With the Enishi Support Committee, I co-proposed a way to connect young volunteers with local organizations and presented it to the mayor and city councillors. The city adopted the proposal.","縁サポート委員会で「だもんで若者がやるっていっとるじゃん！」を共同提案し、豊橋市長と市議会議員に発表しました。提案は採択されました。"),"https://www.city.toyohashi.lg.jp/secure/10519/R8midokorokikoukaikaku.pdf#page=42",bi("City document · p. 42","市の資料 · 42ページ")],
+ [bi("Volunteer · 2026","ボランティア · 2026"),bi("Aichi-Nagoya Asian Games","愛知・名古屋アジア競技大会"),bi("I worked with other volunteers and event staff to support Games operations.","ほかのスタッフと協力し、大会の運営を支えました。")],
+ [bi("Volunteer","ボランティア"),bi("Tokaido cleanup","東海道五十三次の清掃活動"),bi("I joined a community cleanup along the historic Tokaido route.","東海道五十三次に関する清掃活動に参加し、地域の環境美化に取り組みました。")],
+ [bi("Community exchange","地域交流"),bi("Himawari","ひまわり"),bi("I helped connect international students with local residents through a neighborhood exchange group.","地域交流グループで、大学の留学生と地域の方々の交流に関わりました。")],
+ [bi("Participant","参加者"),"Global Lounge",bi("I joined several Japanese and English conversation sessions organized by the Toyohashi International Association.","豊橋市国際交流協会が主催する日本語・英語での交流会に複数回参加しました。")]
+ ]],
+ [bi("Teaching & campus","教育・学内活動"),[
+ ["2026.09",bi("Student research assistant","学生リサーチアシスタント"),bi("I create educational materials that explain research to learners at Toyohashi University of Technology.","豊橋技術科学大学で研究内容を学習者向けに整理し、教育コンテンツを作成しています。")],
+ ["2026.05",bi("Intercultural learning facilitator","異文化共修ファシリテーター"),bi("I helped students from different language and cultural backgrounds learn together.","言語や文化の異なる学生が共に学び、交流する場づくりに関わりました。")],
+ ["2025.04",bi("International student support assistant","留学生支援アシスタント"),bi("I supported international students at Toyohashi University of Technology.","豊橋技術科学大学で留学生支援に携わりました。")],
+ ["2025.04",bi("Deputy class representative","機械工学課程3年次副代表"),bi("I represented third-year mechanical engineering students in campus activities.","機械工学課程の3年次副代表として学内活動に参加しました。")],
+ [bi("English tutor","英語学習支援"),bi("Eiken preparation","英検対策"),bi("I tutored middle and high school students who went on to pass Eiken Grade 2 and Pre-1 exams.","中高生の英語学習を支援し、担当した生徒たちが英検2級・準1級に合格しました。")]
+ ]],
+ [bi("Awards & languages","学業賞・語学"),[
+ ["2025","TOEIC",bi("Score of 955.","955点を取得。")],
+ ["2024","JLPT N1",bi("Passed the Japanese-Language Proficiency Test at N1 level.","日本語能力試験N1に合格。")],
+ ["2020","INTEC Academic Excellence Award",bi("Awarded during my preparatory studies for university in Japan.","日本留学準備課程で受賞しました。")],
+ ["2019",bi("Malaysian SPM awards","マレーシア中等教育修了資格試験（SPM）"),bi("My school recognized my science and overall results in the SPM examinations.","理科および総合成績で最優秀賞を受賞しました。"),"https://pubhtml5.com/mwvt/tsut/2020/38",bi("School yearbook · p. 38","校刊 · 38ページ")],
+ ]]
+ ]
+}
