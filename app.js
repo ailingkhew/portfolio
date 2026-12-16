@@ -8,7 +8,8 @@ const openArrow='<svg class="openArrow" aria-hidden="true" focusable="false" wid
 for(const link of document.querySelectorAll('#about a[target="_blank"]'))link.insertAdjacentHTML('beforeend',openArrow)
 const links=(url,label)=>'<a class="line" target="_blank" rel="noopener" href="'+url+'">'+label+openArrow+'</a>'
 let profileKey=''
-let chapter=0,paid=false,paying=false,featured=1
+let chapter=0,paid=false,paying=false
+const albumPosition={work:0,outside:0}
 const earned=new Set()
 try{
  const ids=JSON.parse(sessionStorage.getItem('khew.portfolio.collection')||'[]')
@@ -105,7 +106,7 @@ modal.onclose=()=>{
  if(modal.open)return
  const target=modal.returnValue==='projects'?$('#projects'):opener?.dataset.activity?$('[data-activity="'+selected+'"]'):fromMachine||opener?.classList.contains('slide')?opener:$('[data-id="'+selected+'"]')
  // A queued close event must not steal focus from a newly selected project.
- if(document.activeElement===document.body||document.activeElement===opener||modal.contains(document.activeElement))target?.focus({preventScroll:true})
+ if(document.activeElement===document.body||document.activeElement===opener||document.activeElement===target?.closest("section")||modal.contains(document.activeElement))target?.focus({preventScroll:true})
  selected=-1
 }
 for(const d of [modal,viewer])d.addEventListener('click',e=>{
@@ -125,8 +126,8 @@ function translate(){
  for(const b of $$('.lang')){b.textContent=t('日本語','EN');b.lang=t('ja','en')}
  for(const [el,label] of [[theme,t('Dark theme','ダークテーマ')],[$('#close'),t('Close image','画像を閉じる')],[$('#portrait'),t('Enlarge portrait of Khew Ai Ling','きゅう　あい　りんの写真を拡大')],[lever,t('Turn handle to open a project','ハンドルを回してプロジェクトを表示')],[$('nav'),t('Portfolio navigation','サイト内案内')]])el.setAttribute('aria-label',label)
  list()
- refreshGallery()
- paintProfile();changeAlbum(location.hash==='#photos/outside')
+ paintProfile()
+ changeAlbum(location.hash==='#photos/outside',true)
  renderActivities();updateProgress();coinState();if(busy)refreshMotionLabel()
  if(modal.open)detail()
 }
@@ -163,7 +164,7 @@ function dispense(source,offset=0){
   busy=false;yaw=0;pitch=0;coinState()
   finish=null
   if(animate)animate(0)
-  if(!modal.open&&!viewer.open&&[source,lever,draw].includes(document.activeElement))openProject(chosen,source,true)
+  if(machineActive(source))openProject(chosen,source,true)
  }
  finish=reveal
  refreshMotionLabel()
@@ -238,39 +239,69 @@ window.addEventListener('load',()=>{
  reduced.addEventListener('change',()=>{if(reduced.matches){finish?.();yaw=0;pitch=0;animate?.(0)}else init()})
 })
 
-// Three real photographs/poster windows move through the same foreground plane.
-function refreshGallery(){
- const deck=$('.sleeves')
- if(!deck.children.length){
-  for(const [i,id] of [1,4,2].entries()){
-   const win=document.createElement('button')
-   win.className='slide';win.dataset.level=i;win.dataset.key=id
-   win.addEventListener('click',()=>openProject(id,win))
-   deck.append(win)
-  }
+// Both albums use the same stack and remember their place independently.
+function galleryCards(outside){
+ if(outside){
+  const date=t('Tokyo Dome · April 2026','東京ドーム · 2026年4月')
+  return [
+   {file:'aespa-stage',label:t('From my seat','客席から'),title:'aespa',result:date,
+    alt:t('Holding my light stick inside Tokyo Dome','東京ドームの客席でペンライトを持つ私'),
+    text:t('I’m an aespa fan. Here I am at Tokyo Dome, light stick in hand.','aespaが好きです。ペンライトを手に、東京ドームでライブを楽しみました。')},
+   {file:'aespa-dome',label:t('Outside the dome','会場の前で'),title:'aespa',result:date,
+    alt:t('Outside Tokyo Dome by the aespa tour sign','東京ドームのaespa公演の看板前で'),
+    text:t('Outside Tokyo Dome with my light stick and the aespa tour poster.','東京ドームの外で、aespaのツアーポスターを背景に撮った一枚です。')}
+  ]
  }
- for(const win of deck.children){
-  const i=Number(win.dataset.key),r=records().find(e=>e[0]===i)
-  win.innerHTML='<span><i></i>'+({1:'STAPS 2026',4:'iCAN 2025',2:'Impact Kyoto 2026'})[i]+'<b>'+openArrow+'</b></span>'+photo(r[4],r[5])
-  win.setAttribute('aria-label',work[ja][i].name+' · '+r[5])
+ return [[1,'STAPS 2026'],[4,'iCAN 2025'],[2,'Impact Kyoto 2026']].map(([id,label])=>{
+  const [,,text,result,file,alt]=records().find(row=>row[0]===id)
+  return {id,label,text,result,file,alt,title:work[ja][id].name}
+ })
+}
+function changeAlbum(outside,refresh=false){
+ const stack=$('.sleeves'),album=outside?'outside':'work'
+ if(!refresh&&stack.dataset.album===album)return
+ stack.dataset.album=album
+ $('#photos').classList.toggle('outside',outside)
+ $('.albumSwitcher').setAttribute('aria-label',t('Photo albums','アルバム'))
+ for(const link of $$('.albumSwitcher a')){
+  if(link.hash===(outside?'#photos/outside':'#photos'))link.setAttribute('aria-current','page')
+  else link.removeAttribute('aria-current')
+ }
+ const cards=galleryCards(outside)
+ const slides=cards.map(card=>{
+  const win=document.createElement('button')
+  win.className='slide'
+  win.type='button'
+  win.setAttribute('aria-haspopup','dialog')
+  win.setAttribute('aria-label',card.title+' · '+card.alt)
+  win.innerHTML='<span><i></i>'+card.label+'<b>'+openArrow+'</b></span>'+photo(card.file,card.alt)
+  win.onclick=()=>outside?view(card.file,card.alt):openProject(card.id,win)
+  return win
+ })
+ stack.replaceChildren(...slides)
+ function rotate(step){
+  const total=cards.length
+  const active=albumPosition[album]=(albumPosition[album]+step+total)%total
+  const moveFocus=slides.includes(document.activeElement)
+  slides.forEach((win,i)=>{
+   win.dataset.level=(i-active+total)%total
+   win.inert=i!==active
+   win.tabIndex=i===active?0:-1
+  })
+  if(moveFocus)slides[active].focus({preventScroll:true})
+  const {title,text,result}=cards[active]
+  $('#legend').innerHTML='<h3>'+title+'</h3><p>'+text+'</p><strong>'+result+'</strong>'
+  $('#counter').innerHTML=cards.map((_,i)=>'<i class="'+(i===active?'current':'')+'"></i>').join('')
+  $('#counter').setAttribute('aria-label',t('Photo '+(active+1)+' of '+total,'写真 全'+total+'枚中'+(active+1)+'枚目'))
  }
  $('#prevPhoto').setAttribute('aria-label',t('Previous image','前の画像'))
  $('#nextPhoto').setAttribute('aria-label',t('Next image','次の画像'))
- function rotate(step){
-  for(const w of deck.children){
-   const pos=(Number(w.dataset.level)+step+3)%3
-   w.dataset.level=pos
-   w.tabIndex=pos===0?0:-1
-   w.inert=pos!==0
-   if(!pos){featured=Number(w.dataset.key);captionPhoto();
-    const active=[1,4,2].indexOf(featured)
-    $('#counter').innerHTML=[0,1,2].map(i=>'<i class="'+(i===active?'current':'')+'"></i>').join('')
-    $('#counter').setAttribute('aria-label',t('Photo '+(active+1)+' of 3','写真 全3枚中'+(active+1)+'枚目'))
-   }
-  }
+ $('#prevPhoto').onclick=()=>rotate(-1)
+ $('#nextPhoto').onclick=()=>rotate(1)
+ $('#expand').onclick=()=>{
+  const {file,alt}=cards[albumPosition[album]]
+  view(file,alt)
  }
- $('#prevPhoto').onclick=()=>rotate(1)
- $('#nextPhoto').onclick=()=>rotate(-1)
  rotate(0)
 }
 const hero=$('#home')
@@ -309,11 +340,6 @@ $('#log').onclick=e=>{
  const link=e.target.closest('[data-activity]')
  if(link)openProject(+link.dataset.activity,link)
 }
-function captionPhoto(){
- const r=records().find(entry=>entry[0]===featured)
- $('#legend').innerHTML='<h3>'+work[ja][featured].name+'</h3><p>'+r[2]+'</p><strong>'+r[3]+'</strong>'
-}
-$('#expand').onclick=()=>{const r=records().find(entry=>entry[0]===featured);view(r[4],r[5])}
 // Profile snapshots are local so opening a preview never contacts a social platform.
 function paintProfile(){
  const card=$('#profileCard'),front=$('#flip'),back=$('#profileBack')
@@ -338,7 +364,7 @@ function paintProfile(){
    t('Explore the code for Tako and Fine, two of my TypeScript projects.','TypeScriptで開発したTakoとFineのソースコードを公開しています。'),
    t('7 public repositories','公開リポジトリ7件')],
   instagram:['https://www.instagram.com/q.eirene/',
-   t('From Malaysia to Japan. I’m an aespa fan and a first-cohort Sajuping ambassador.','マレーシアから日本へ。aespaが好きです。サジュピン第1期アンバサダー。'),
+   t('I share little moments from life in Japan and create content as a Sajuping ambassador.','日本での日常のひとコマや、サジュピンのアンバサダーとして制作したコンテンツを投稿しています。'),
    t('806 followers','フォロワー806人')]
  }[profileKey]
  card.dataset.network=profileKey
@@ -369,30 +395,6 @@ $('#flipBack').onclick=()=>{
 $('#contact').addEventListener('keydown',e=>{
  if(e.key==='Escape'&&profileKey){e.preventDefault();$('#flipBack').click()}
 })
-function changeAlbum(outside){
- $('#photos').classList.toggle('outside',outside)
- $('#personalNote').hidden=$('#concert').hidden=!outside
- $('#legend').hidden=$('#expand').hidden=$('.gallery').hidden=outside
- $('.albumSwitcher').setAttribute('aria-label',t('Photo albums','アルバム'))
- for(const link of $$('.albumSwitcher a')){
-  if(link.hash===(outside?'#photos/outside':'#photos'))link.setAttribute('aria-current','page')
-  else link.removeAttribute('aria-current')
- }
- for(const shot of $$('.snapshot')){
-  const caption=t(shot.dataset.enLabel,shot.dataset.jaLabel)
-  shot.setAttribute('aria-label',caption)
-  shot.querySelector('img').alt=caption
- }
-}
-for(const shot of $$('.snapshot')){
- shot.onclick=()=>{
-  const image=shot.querySelector('img')
-  $('#viewer img').src=image.src
-  $('#viewer img').alt=image.alt
-  $('#caption').textContent=image.alt
-  viewer.showModal()
- }
-}
 function updateProgress(){
  const total=work[ja].length
  $('#collected').textContent=earned.size
@@ -418,45 +420,99 @@ function turn(source,offset=0){
  if(!busy&&!paid&&!reduced.matches)return insert(source,true)
  dispense(source,offset)
 }
-function insert(source,auto=false,x,y){
- if(busy||paying||modal.open||viewer.open)return
- if(paid){lever.focus();return}
- source.focus({preventScroll:true});paying=true
- const token=$('.token'),r=token.getBoundingClientRect(),to=stage.getBoundingClientRect()
- const dx=to.left+to.width*.66-r.left-r.width/2,dy=to.top+to.height*.68-r.top-r.height/2
- const move=(a,b)=>'translate('+a+'px,'+b+'px)'
+const coin=$('#coin'),token=$('.token'),dish=$('.dish')
+let holding=null
+// A native button can clip moving children. Lift the real SVG above the machine
+// so touch dragging and the flight use the same viewport coordinates.
+function liftCoin(){
+ const r=token.getBoundingClientRect()
+ Object.assign(token.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'})
+ token.classList.add('airborne')
+ token.setAttribute('aria-hidden','true')
+ document.body.append(token)
+ return {x:r.left+r.width/2,y:r.top+r.height/2,width:r.width}
+}
+function parkCoin(){
+ dish.append(token)
+ token.classList.remove('airborne')
+ token.removeAttribute('style')
+ token.removeAttribute('aria-hidden')
+}
+function coinPose(x,y,w=1,h=1){
+ return 'translate3d('+x+'px,'+y+'px,0) scale('+w+','+h+')'
+}
+function machineActive(source){
+ const focused=document.activeElement
+ return !hero.hidden&&!modal.open&&!viewer.open&&[source,hero,document.body,lever,draw].includes(focused)
+}
+function insert(source,auto=false,dragged=null){
+ if(busy||paying||paid||modal.open||viewer.open||hero.hidden){
+  if(dragged)parkCoin()
+  return
+ }
+ paying=true
+ source.focus({preventScroll:true})
+ let flight
  const finishCoin=()=>{
-  paying=false;paid=true;coinState()
-  if(document.activeElement!==source||modal.open||viewer.open)return
+  if(!paying)return
+  paying=false
+  if(token.classList.contains('airborne'))parkCoin()
+  paid=true
+  coinState()
+  if(!machineActive(source))return
   if(auto)dispense(source)
   else lever.focus({preventScroll:true})
  }
  if(reduced.matches||!token.animate)return finishCoin()
- const dx0=x===undefined?0:x-r.left-r.width/2,dy0=y===undefined?0:y-r.top-r.height/2
- const a=token.animate([{transform:move(dx0,dy0)},{transform:move((dx+dx0)/2,(dy+dy0)/2-54)+' rotateY(340deg) scale(1.16)',offset:.54},{transform:move(dx,dy)+' rotateY(445deg) scale(.64)',opacity:1,offset:.9},{transform:move(dx,dy)+' rotateY(450deg) scale(.25)',opacity:0}],{duration:auto?455:620,easing:'ease-in-out'})
- a.onfinish=finishCoin
+ const origin=dragged?.origin||liftCoin()
+ const to=stage.getBoundingClientRect()
+ const dx=to.left+to.width*.66-origin.x,dy=to.top+to.height*.675-origin.y
+ const x=dragged?.dx||0,y=dragged?.dy||0
+ const arc=Math.min(92,Math.hypot(dx-x,dy-y)*.4)
+ const size=to.height*.071/origin.width
+ const pose=(f,w,h)=>coinPose(x+(dx-x)*f,y+(dy-y)*f-4*arc*f*(1-f),w,h)
+ // Keep the paw visible through the arc, then turn it edge-on at the slot.
+ try{
+  flight=token.animate([
+   {transform:pose(0,1,1)},
+   {transform:pose(.23,.72,1.06),offset:.22},
+   {transform:pose(.5,1.12,1.12),offset:.46},
+   {transform:pose(.82,.76,.86),offset:.72},
+   {transform:pose(1,.19*size,size),opacity:1,offset:.9},
+   {transform:pose(1,.04*size,.56*size),opacity:0}
+  ],{duration:auto?660:820,easing:'cubic-bezier(.28,.05,.3,1)'})
+  flight.onfinish=flight.oncancel=finishCoin
+ }catch{finishCoin()}
 }
-const coin=$('#coin')
 coin.onclick=()=>insert(coin)
-let holding=null
 coin.onpointerdown=e=>{
- if(e.button!==0||busy||paying||paid||reduced.matches)return
- const r=$('.token').getBoundingClientRect();holding={x:r.x+r.width/2,y:r.y+r.height/2}
+ if(!e.isPrimary||e.button!==0||busy||paying||paid||reduced.matches)return
+ holding={id:e.pointerId,x:e.clientX,y:e.clientY}
  coin.setPointerCapture(e.pointerId)
 }
 coin.onpointermove=e=>{
- if(!holding)return
- $('.token').style.transform='translate('+(e.clientX-holding.x)+'px,'+(e.clientY-holding.y)+'px)'
+ if(holding?.id!==e.pointerId)return
+ const dx=e.clientX-holding.x,dy=e.clientY-holding.y
+ if(!holding.origin&&Math.hypot(dx,dy)<6)return
+ if(!holding.origin)holding.origin=liftCoin()
+ holding.dx=dx
+ holding.dy=dy
+ token.style.transform=coinPose(dx,dy)
 }
 coin.onpointerup=e=>{
- if(!holding)return
- holding=null;$('.token').style.transform=''
- insert(coin,false,e.clientX,e.clientY)
+ if(holding?.id!==e.pointerId)return
+ const gesture=holding
+ holding=null
+ if(gesture.origin)insert(coin,false,gesture)
 }
-coin.onpointercancel=()=>{holding=null;$('.token').style.transform=''}
+coin.onpointercancel=coin.onlostpointercapture=e=>{
+ if(holding?.id!==e.pointerId)return
+ if(holding.origin)parkCoin()
+ holding=null
+}
 $('#dog').onclick=()=>{
  $('#viewer img').src=figures[9];$('#viewer img').alt=t('Dachshund figurine','ダックスフントのフィギュア')
- $('#caption').textContent=t('Secret capsule · You found my little dachshund! Outside the lab, I love going to aespa concerts.','シークレット · 小さな相棒のダックスフントを見つけましたね！研究の合間にはaespaのライブに行くのが楽しみです。')
+ $('#caption').textContent=t('Secret capsule · You found my little dachshund!','シークレット · 小さな相棒のダックスフントを見つけましたね！')
  viewer.showModal()
 }
 $('#postcard').onclick=async()=>{

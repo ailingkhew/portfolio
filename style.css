@@ -220,8 +220,10 @@ nav{gap:clamp(12px,2.5vw,55px)}nav a{gap:5px;font-size:16px}
 .dish:before{content:"";position:absolute;bottom:0;width:calc(var(--coin-size)*1.06);height:11%;background:#355e9b47;border-radius:100%;filter:blur(6px)}
 .token{position:relative;width:var(--coin-size);aspect-ratio:1;display:block;transform-origin:center;transition:scale .22s ease}
 .token svg{display:block;width:100%;height:100%;filter:drop-shadow(0 4px 3px #31549028);transform:perspective(520px) rotateY(-12deg);transition:transform .32s ease}
-#coin{--coin-size:108px;border-radius:60px;-webkit-tap-highlight-color:transparent}
+#coin{appearance:none;-webkit-appearance:none;overflow:visible;--coin-size:108px;border-radius:60px;-webkit-tap-highlight-color:transparent}
 #coin:active{cursor:grabbing}
+.token.airborne{position:fixed;display:block;z-index:20;pointer-events:none;will-change:transform,opacity}
+.token.airborne svg{transform:none;transition:none}
 .paid .token{opacity:.28}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
  #coin:is(:hover,:focus-visible) .token svg{transform:perspective(520px) rotateY(10deg) translateY(-4px)}
@@ -840,8 +842,8 @@ header nav a[aria-current=page] .charm{transform:translateY(-1px) scale(1.055)}
  #home .intro{grid-template-columns:minmax(0,1fr) auto;gap:3px 2px;padding-top:6px}
  #home .hello{grid-column:2;grid-row:1/3;margin-right:0}
  #home #portrait.photo{width:min(35vw,18dvh,194px)}
- #home .intro h1{grid-area:1/1;margin:0;align-self:end;font-size:min(12.3vw,72px)}
- :lang(ja) #home .intro h1{font-size:6.9vw}
+ #home .intro h1{grid-area:1/1;margin:0;align-self:end;font-size:min(10vw,72px);white-space:nowrap}
+ :lang(ja) #home .intro h1{font-size:6.3vw}
  #home .lead{grid-area:2/1;align-self:start;font-size:clamp(14px,3.85vw,18px);line-height:1.4}
  #home .intro .actions{grid-area:3/1/4/3;margin-top:2px}
 }
@@ -995,36 +997,18 @@ main>#contact{grid-template-columns:minmax(0,37fr) minmax(0,55fr);gap:8%}
 .albumSwitcher{display:flex;align-items:center;gap:3px;padding:3px;border-radius:28px;width:max-content;max-width:100%;background:var(--sheet);border:1px solid var(--edge);box-shadow:var(--edge-light)}
 .albumSwitcher a{border-radius:25px;min-height:40px;padding:5px 14px;font-size:15px;white-space:nowrap}
 .albumSwitcher [aria-current=page]{background:var(--blue);color:var(--paper)}
-#personalNote h3{font:700 clamp(45px,5.5vw,90px)/1.1 Caveat,cursive;color:var(--blue);margin:24px 0 12px}
-#personalNote strong{display:block;margin-top:16px;color:var(--blue)}
-#concert{display:grid;grid-template-columns:1fr 1fr;align-items:center;justify-content:center;gap:0;width:100%;max-width:min(640px,95dvh);justify-self:center;align-self:center}
-.snapshot{display:grid;grid-template-columns:minmax(0,1fr);padding:9px 9px 12px;border-radius:20px;background:linear-gradient(139deg,#fff,#fef2fa 50%,#f4ebff);box-shadow:0 12px 21px #4f1e6540,inset 0 -2px 2px #ac8bc855;border:1px solid white;transform:translateY(-7%) rotate(-6deg);transition:transform .35s}
-.snapshot+.snapshot{transform:translateY(9%) rotate(6deg)}
-.snapshot img{display:block;width:100%;height:auto;aspect-ratio:3/4;border-radius:12px}
-.snapshot span{font:680 clamp(20px,2.1vw,34px)/1.05 Caveat,cursive;color:#704282}
-:lang(ja) .snapshot span{font:700 15px/1.2 var(--font)}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
- .snapshot:hover{transform:rotate(0) scale(1.06);z-index:2}
-}
+/* Portrait previews fill the same frame. The viewer shows the whole photo. */
+#photos.outside .slide img{object-fit:cover;object-position:center 55%}
 @media(max-width:750px) and (min-height:531px){
  #photos .photoStory{width:100%}
  #photos .chapterLogo{float:left;margin:0 12px 4px 0}
- #photos .photoStory :is(#legend,#personalNote){clear:both}
+ #photos .photoStory #legend{clear:both}
  #photos .gallery{width:min(83%,calc(84dvh - 324px),410px);margin-top:min(12dvh,75px)}
  #photos .deckControls{margin-top:12px}
- #personalNote h3{margin:14px 0 5px}
- #personalNote p{font-size:16px}
- #personalNote strong{margin-top:7px;font-size:15px}
- #concert{width:min(93%,72dvh,500px);margin:54px auto 38px}
- .snapshot{padding:6px 6px 9px;gap:6px;border-radius:14px}
- .snapshot img{border-radius:9px}
 }
 @media(max-width:750px) and (max-height:720px) and (min-height:531px){
  #photos .gallery{width:min(74%,calc(72dvh - 246px));margin-top:7dvh}
- #concert{width:min(89%,calc(100dvh - 285px));margin:36px auto 30px}
- #personalNote h3{font-size:36px;margin-top:6px}
- #personalNote p{font-size:15px;line-height:1.4}
- #photos .deckControls{margin-top:4px}
+ #photos .deckControls{margin-top:8px;gap:12px}
  #photos #legend p{font-size:14px;line-height:1.3}
  #photos #legend strong{font-size:14px;margin-top:4px}
  #photos .slide span{display:none}
@@ -1033,12 +1017,6 @@ main>#contact{grid-template-columns:minmax(0,37fr) minmax(0,55fr);gap:8%}
 }
 @media(max-height:530px) and (min-width:480px){
  #photos .chapterLogo{display:none}
- #personalNote h3{font-size:29px;margin:6px 0}
- #personalNote p,#personalNote strong{font-size:14px;line-height:1.3;margin-top:4px}
- .snapshot{padding:4px;gap:2px;border-radius:12px}
- .snapshot img{border-radius:8px}
- .snapshot span,:lang(ja) .snapshot span{display:none}
- #concert{width:min(100%,72dvh)}
  .albumSwitcher a{font-size:13px;padding-inline:10px;min-height:36px}
  #photos #legend p{font-size:13px}
  #photos #legend h3{display:block}

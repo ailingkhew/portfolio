@@ -230,9 +230,6 @@ document.addEventListener('keydown',e=>{
  const dir=e.key==='ArrowLeft'?'prev':'next'
  const deck=decks[modal.open?'details':current.id]
  if(deck&&!deck.hidden){e.preventDefault();deck.querySelector('.'+dir).click()}
- else if(!modal.open&&current.id==='photos'&&current.classList.contains('outside')){
-  e.preventDefault();document.querySelectorAll('#concert button')[dir==='prev'?0:1].focus({preventScroll:true})
- }
  else if(!modal.open&&current.id==='photos'){e.preventDefault();$('#'+dir+'Photo').click()}
 })
 const dialogUpdates=new MutationObserver(()=>{if(modal.open){splitDetails();layout()}})
