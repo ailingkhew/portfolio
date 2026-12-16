@@ -871,6 +871,17 @@ header nav a[aria-current=page] .charm{transform:translateY(-1px) scale(1.055)}
  #contact .chapterLogo{margin-bottom:2px}
 }
 
+/* Keep the full invitation legible at phone and compact landscape widths. */
+#home .playbar{min-width:0;max-width:100%;flex-flow:column nowrap;gap:4px}
+#home .draw{max-width:100%;padding-inline:18px;gap:8px}
+#home .draw span{text-wrap:balance}
+@media(max-width:420px),(max-height:530px),(min-width:951px) and (max-width:1100px){
+ #home .draw{font-size:clamp(14px,3.9vw,16px);padding-inline:13px;letter-spacing:0}
+ #home .draw i{display:none}
+}
+@media(max-height:530px) and (min-width:480px){
+ #home .draw{font-size:14px;line-height:1.2;border-radius:20px;padding:6px 10px}
+}
 /* Bring the first interaction alongside the capsule chamber. */
 #home .tray h2 label{cursor:pointer}
 @media(min-width:951px) and (min-height:531px){

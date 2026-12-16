@@ -12,7 +12,7 @@ Khew Ai Ling’s bilingual portfolio for applied AI, mechanical engineering, ima
 - **Activities** (`#activities`) groups research, hackathons, programs and press, community activities, teaching, and achievements. [Achievements](https://ailingkhew.github.io/portfolio/#activities/achievements) and [Community](https://ailingkhew.github.io/portfolio/#activities/community) also open directly.
 - **About** (`#about`) and **Contact** (`#contact`) cover experience, skills and professional profiles.
 
-Insert a free coin and turn the dial, or choose **Open a capsule**. Each discovery adds a collectible to a card you can save as a PNG. Look for a dachshund near the machine.
+Insert a free coin and turn the dial, or choose **Open a capsule to explore my projects**. Each discovery adds a collectible to a card you can save as a PNG. Look for a dachshund near the machine.
 
 ## Preview locally
 

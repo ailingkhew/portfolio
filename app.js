@@ -128,7 +128,7 @@ function translate(){
  list()
  paintProfile()
  changeAlbum(location.hash==='#photos/outside',true)
- renderActivities();updateProgress();coinState();if(busy)refreshMotionLabel()
+ renderActivities();updateProgress();coinState()
  if(modal.open)detail()
 }
 $$('.lang').forEach(b=>b.onclick=()=>{ja=1-ja;save('lang',ja?'ja':'en');translate()})
@@ -145,9 +145,8 @@ function nextId(){
 }
 let start=null,chosen=null,finish=null,hoverFrame=0,yaw=0,pitch=0,drag=null
 const stage=$('.machine'),face=stage.querySelector('canvas')
-const textButton=$('.draw span')
 function refreshMotionLabel(){
- textButton.textContent=busy?t('Skip reveal','演出をスキップ'):t('Open a capsule','カプセルを開ける')
+ $('.draw span').textContent=busy?t('Skip reveal','演出をスキップ'):paid?t('Turn the dial','ハンドルを回す'):t('Open a capsule to explore my projects','カプセルを開けてプロジェクトを見る')
 }
 function dispense(source,offset=0){
  if(busy){finish?.();return}
@@ -413,7 +412,7 @@ function coinState(){
  $('.tray label').htmlFor=paid?'lever':'coin'
  $('.tray label').textContent=paid?t('Turn the dial','ハンドルを回す'):t('Insert a coin','コインを入れる')
  $('#message').textContent=paid?t('Turn the handle to reveal a project.','ハンドルを回すと作品が現れます。'):t('Tap or drag a coin to play for free.','タップするか、投入口へドラッグ。何度でも無料で回せます。')
- $('.draw span').textContent=busy?t('Skip reveal','演出をスキップ'):paid?t('Turn the dial','ハンドルを回す'):t('Open a capsule','カプセルを開ける')
+ refreshMotionLabel()
 }
 function turn(source,offset=0){
  if(paying)return
