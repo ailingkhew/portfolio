@@ -240,7 +240,7 @@ window.addEventListener('load',()=>{
 
 // Both albums use the same stack and remember their place independently.
 function outsideRoute(){
- return /^#photos\/outside(?:\/(makeup|calligraphy|dance|aespa))?$/.exec(location.hash)
+ return /^#photos\/outside(?:\/(makeup|calligraphy|dance|kpop|aespa))?$/.exec(location.hash)
 }
 function galleryCards(outside){
  if(outside){
@@ -273,10 +273,10 @@ function galleryCards(outside){
    {file:'dance-stage',wide:true,label:t('In step','息を合わせて'),title:dance,result:festival,
     alt:t('Four dancers stepping together in front of a blue stage backdrop','青い背景の前でステップを合わせる4人'),
     text:t('We wore matching burgundy T-shirts for the performance.','おそろいのえんじ色のTシャツで踊りました。')},
-   {file:'aespa-stage',label:t('From my seat','客席から'),title:'aespa',result:date,
+   {file:'aespa-stage',topic:'kpop',label:t('From my seat','客席から'),title:'KPOP',result:date,
     alt:t('Holding my light stick inside Tokyo Dome','東京ドームの客席でペンライトを持つ私'),
     text:t('I’m an aespa fan. Here I am at Tokyo Dome, light stick in hand.','aespaが好きです。ペンライトを手に、東京ドームでライブを楽しみました。')},
-   {file:'aespa-dome',label:t('Outside the dome','会場の前で'),title:'aespa',result:date,
+   {file:'aespa-dome',topic:'kpop',label:t('Outside the dome','会場の前で'),title:'KPOP',result:date,
     alt:t('Outside Tokyo Dome by the aespa tour sign','東京ドームのaespa公演の看板前で'),
     text:t('Outside Tokyo Dome with my light stick and the aespa tour poster.','東京ドームの外で、aespaのツアーポスターを背景に撮った一枚です。')}
   ]
@@ -300,7 +300,8 @@ function changeAlbum(outside,refresh=false,topic){
  const hobbies=$('.hobbies')
  hobbies.hidden=!outside
  hobbies.setAttribute('aria-label',t('Hobbies','趣味'))
- const topics=outside?cards.map(card=>card.file.split('-')[0]):[]
+ const topics=outside?cards.map(card=>card.topic||card.file.split('-')[0]):[]
+ if(topic==='aespa')topic='kpop' // Keep previously shared concert links working.
  if(topic&&topics.includes(topic))albumPosition.outside=topics.indexOf(topic)
  if(outside)for(const button of hobbies.children){
   button.onclick=()=>rotate(topics.indexOf(button.dataset.hobby)-albumPosition.outside)
