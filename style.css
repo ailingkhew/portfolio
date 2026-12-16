@@ -15,7 +15,7 @@ header{border-radius:44px;position:sticky;top:12px;z-index:4;padding:10px 22px 1
 nav{gap:3vw}
 .brand{font:700 26px/1 Caveat,cursive;margin-right:auto}
 
-.settings{gap:10px}.lang{font-size:14px;min-width:50px}#theme{min-width:44px;background:var(--shadow);border-radius:50%}#theme svg{width:21px}
+.settings{gap:10px}.lang{font-size:14px;min-width:50px}#theme{min-width:44px;background:var(--shadow);border-radius:50%}
 section{scroll-margin-top:100px;padding:70px 1%;border-bottom:1px solid var(--border)}section:focus{outline:none}
 #home{display:grid;grid-template-columns:51% 48%;gap:1%;align-items:center;min-height:min(82svh,860px);padding:28px 1% 42px}
 .intro{padding-left:3%;position:relative;z-index:1}
@@ -692,7 +692,7 @@ header .brand{width:48px;min-width:44px;gap:0}
 
 header nav{margin-inline:auto}
 .chapterLogo,#about h2.chapterLogo,#contact h2.chapterLogo{width:clamp(48px,8dvh,82px);height:clamp(48px,8dvh,82px);display:grid;place-items:center;border:1px solid var(--edge);border-radius:32%;background:var(--sheet);box-shadow:var(--edge-light);margin:0}
-.chapterLogo svg{width:78%;height:78%;filter:drop-shadow(0 2px 1px #76408925)}
+
 #contact .chapterLogo,#photos .chapterLogo{margin-bottom:16px}
 @media(max-width:750px){
  header .brand{margin-right:auto}
@@ -728,8 +728,8 @@ body{padding-top:max(10px,env(safe-area-inset-top))}
 header,header.floating{width:max-content;max-width:97vw;justify-self:center;display:flex;align-items:center;gap:16px;margin:0;padding:5px 10px;flex-wrap:nowrap;position:relative;z-index:10}
 header nav{order:0;flex:0 1 auto;width:auto;gap:clamp(6px,1.7vw,29px);margin:0;border:0;justify-content:center}
 header nav a,header nav a.brand{width:48px;height:46px;min-width:44px;min-height:44px;position:relative;padding:0;margin:0;border-radius:24px;transition:background-color .22s,box-shadow .22s}
-header nav svg{display:block;width:30px;height:30px;pointer-events:none;filter:drop-shadow(0 2px 1px #69386520);transition:transform .22s}
-.dark header nav svg{stroke:#ae86bd}
+
+
 header nav a[aria-current=page]{background:linear-gradient(150deg,#fffafead,#e9c2dfc9 55%,#ddcaf9ab);box-shadow:inset 0 2px 2px #fffe,inset 0 -2px 2px #9667b949,0 2px 5px #83507a28}
 header .settings{gap:4px;border-left:1px solid var(--border);padding-left:12px}
 header nav a:before{display:none}
@@ -738,25 +738,44 @@ header nav a:first-child:after{left:0;transform:none}
 header nav a:hover:after{opacity:0}
 @media(hover:hover){
  header nav a:hover:after{opacity:1}
- header nav a:hover svg{transform:translateY(-2px)}
+
 }
 header nav a:focus-visible:after{opacity:1}
 @media(max-width:750px){
  header,header.floating{width:min(500px,97vw);padding:4px 5px;gap:2px}
  header nav{flex:1;justify-content:space-between;gap:0}
  header nav a,header nav a.brand{flex:1 1 0;min-width:0;max-width:48px;min-height:44px;height:44px}
- header nav svg{width:28px;height:28px}
+
  header .settings{padding-left:2px;gap:0}
  header .settings .lang{min-width:44px;font-size:13px}
 }
 @media(max-width:366px){
- header nav svg{width:25px;height:25px}
+
  header .settings .lang{min-width:38px;font-size:12px}
  header #theme{min-width:36px;width:36px}
 }
-@media(prefers-reduced-motion:reduce){header nav a:hover svg{transform:none}}
+
 
 body{grid-template-columns:minmax(0,1fr)}
 @media(max-width:750px){header,header.floating{width:min(500px,96vw);max-width:96vw;justify-self:center}}
 header nav{min-width:0}
 header .settings{flex-shrink:0}
+
+/* A set of miniature charms modelled in the same studio as the machine. */
+.charm{display:block;flex:none;object-fit:contain;pointer-events:none;user-select:none;filter:drop-shadow(0 2px 1px #6f3f8224) drop-shadow(0 3px 4px #93508419)}
+header nav .charm{width:39px;height:39px;transition:transform .27s cubic-bezier(.2,.85,.32,1.4)}
+header nav a[aria-current=page]{background:radial-gradient(ellipse at 33% 20%,#ffffffe3,#ffdbe3b3 52%,#cba2f779 86%);box-shadow:inset 0 1px 2px #fffe,inset 0 -2px 4px #aa78b752,0 1px 3px #90488542}
+.dark header nav a[aria-current=page]{background:linear-gradient(150deg,#fffaffaa,#eaa4d282 60%,#c39adf55)}
+header nav a[aria-current=page] .charm{transform:translateY(-1px) scale(1.055)}
+#theme{background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+#theme .charm{width:32px;height:32px}
+.dark #theme{background:#ffedf325}
+.chapterLogo,#about h2.chapterLogo,#contact h2.chapterLogo{border:0;background:none;box-shadow:none}
+.chapterLogo .charm{width:100%;height:100%;filter:drop-shadow(0 3px 2px #65295123) drop-shadow(0 6px 8px #975e991a)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ header nav a:is(:hover,:focus-visible) .charm{transform:translateY(-3px) rotate(-6deg) scale(1.09)}
+}
+@media(max-width:750px){
+ header nav .charm{width:clamp(31px,8.9vw,38px);height:clamp(31px,8.9vw,38px)}
+ #theme .charm{width:30px;height:30px}
+}
