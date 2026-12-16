@@ -334,9 +334,9 @@ function paintProfile(){
   linkedin:['https://www.linkedin.com/in/khew-ai-ling-b094833b4/',
    t('Mechanical engineering, applied AI and semiconductor thin films in Japan.','日本で機械工学を学び、応用AIと半導体薄膜の研究に取り組んでいます。'),
    t('1,018 followers','フォロワー1,018人')],
-  github:['https://github.com/ailingkhew',
-   t('The source code behind this bilingual portfolio and its capsule machine.','この日英ポートフォリオとカプセルトイのソースコードを公開しています。'),
-   t('1 public repository','公開リポジトリ1件')],
+  github:['https://github.com/Airinggg',
+   t('Explore the code for Tako and Fine, two of my TypeScript projects.','TypeScriptで開発したTakoとFineのソースコードを公開しています。'),
+   t('7 public repositories','公開リポジトリ7件')],
   instagram:['https://www.instagram.com/q.eirene/',
    t('From Malaysia to Japan. I’m an aespa fan and a first-cohort Sajuping ambassador.','マレーシアから日本へ。aespaが好きです。サジュピン第1期アンバサダー。'),
    t('806 followers','フォロワー806人')]
