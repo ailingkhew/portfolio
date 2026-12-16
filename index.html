@@ -127,8 +127,18 @@
 </section>
 <section id="photos" tabindex="-1">
 <div class="photoStory">
-<h2 class="chapterLogo"><img class="charm" width="40" height="40" alt="" aria-hidden="true" src="assets/icon-photos.webp"><span class="visually-hidden" data-ja="カプセルの裏側">Behind the capsules</span></h2><div id="legend" aria-live="polite"></div>
+<h2 class="chapterLogo"><img class="charm" width="40" height="40" alt="" aria-hidden="true" src="assets/icon-photos.webp"><span class="visually-hidden" data-ja="カプセルの裏側">Behind the capsules</span></h2><div class="albumSwitcher" role="group" aria-label="Albums">
+<a href="#photos" data-ja="活動の記録">Work</a><a href="#photos/outside" data-ja="オフの時間">Outside of work</a></div>
+<div id="personalNote" hidden>
+ <h3>aespa</h3>
+ <p data-ja="aespaが好きです。ペンライトを手に、東京ドームでライブを楽しみました。">I’m an aespa fan. Here I am at Tokyo Dome, light stick in hand.</p>
+ <strong data-ja="東京ドーム · 2026年4月">Tokyo Dome · April 2026</strong>
+</div><div id="legend" aria-live="polite"></div>
 <button id="expand" class="line" data-ja="画像を拡大">View full image</button></div>
+<div id="concert" hidden>
+ <button type="button" class="snapshot" aria-haspopup="dialog" data-ja-label="東京ドームの客席でペンライトを持つ私" data-en-label="Holding my light stick inside Tokyo Dome"><img loading="lazy" width="1368" height="1824" src="assets/aespa-stage.webp" alt=""><span data-ja="客席から">From my seat</span></button>
+ <button type="button" class="snapshot" aria-haspopup="dialog" data-ja-label="東京ドームのaespa公演の看板前で" data-en-label="Outside Tokyo Dome by the aespa tour sign"><img loading="lazy" width="1368" height="1824" src="assets/aespa-dome.webp" alt=""><span data-ja="会場の前で">Outside the dome</span></button>
+</div>
 <div class="gallery">
 <div class="sleeves"></div>
 <div class="deckControls"><button id="prevPhoto" aria-label="Previous photo">←</button><span id="counter" role="img" aria-live="polite"></span><button id="nextPhoto" aria-label="Next photo">→</button></div>
@@ -139,7 +149,31 @@
 <h2 class="chapterLogo"><img class="charm" width="40" height="40" alt="" aria-hidden="true" src="assets/icon-activities.webp"><span class="visually-hidden" data-ja="活動歴・受賞歴">Activities & awards</span></h2>
 <div class="recordLayout"><div id="chapters"></div><div id="log"></div></div>
 </section>
-<section id="contact" tabindex="-1"><div><h2 class="chapterLogo"><img class="charm" width="40" height="40" alt="" aria-hidden="true" src="assets/icon-contact.webp"><span class="visually-hidden" data-ja="連絡先">Contact</span></h2><div class="actions"><a class="primary" href="https://www.linkedin.com/in/khew-ai-ling-b094833b4/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/ailingkhew" class="line" target="_blank" rel="noopener">GitHub</a><a href="https://www.instagram.com/q.eirene/" aria-label="Instagram @q.eirene" class="sns line" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="6"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.7" cy="6.5" r="1.25" fill="currentColor" stroke="none"/></svg>@q.eirene</a><a class="line" href="#home" data-ja="マシンへ">Play again</a></div></div><button class="business" id="flip"><span class="paper front"><strong>Khew Ai Ling</strong><span>きゅう　あい　りん</span><small data-ja="裏面を見る ↻">Turn over ↻</small></span><span class="paper back"><strong data-ja="豊橋技術科学大学">Toyohashi University of Technology</strong><span data-ja="機械工学 ・ 応用AI ・ 材料研究">Mechanical engineering · AI · Materials</span><small data-ja="表面を見る ↻">Turn back ↻</small></span></button></section>
+<section id="contact" tabindex="-1">
+ <div class="connect">
+  <h2 class="chapterLogo"><img class="charm" width="40" height="40" alt="" aria-hidden="true" src="assets/icon-contact.webp"><span class="visually-hidden" data-ja="連絡先">Contact</span></h2>
+  <div class="channels" role="group" aria-label="Profile previews" data-en-label="Profile previews" data-jp-label="プロフィールのプレビュー">
+   <button type="button" data-profile="linkedin" aria-controls="profileCard" aria-pressed="false"><img src="assets/profile-linkedin.webp" alt=""><span>LinkedIn</span><small>Khew Ai Ling</small></button>
+   <button type="button" data-profile="github" aria-controls="profileCard" aria-pressed="false"><img src="assets/profile-github.webp" alt=""><span>GitHub</span><small>@ailingkhew</small></button>
+   <button type="button" data-profile="instagram" aria-controls="profileCard" aria-pressed="false"><img src="assets/profile-instagram.webp" alt=""><span>Instagram</span><small>@q.eirene</small></button>
+  </div>
+ </div>
+ <div class="business" id="profileCard">
+  <button id="flip" type="button" class="paper front" aria-controls="profileBack">
+   <strong>Khew Ai Ling</strong><span>きゅう　あい　りん</span>
+   <span class="school" data-ja="豊橋技術科学大学">Toyohashi University of Technology</span>
+   <small data-ja="プロフィールを見る">View profile</small>
+  </button>
+  <div id="profileBack" class="paper back" inert aria-hidden="true">
+   <div class="profileInfo" aria-live="polite" aria-atomic="true">
+    <div class="identity"><img id="profilePhoto" alt="" width="80" height="80"><div><span id="networkName"></span><h3 id="profileName"></h3></div></div>
+    <p id="profileBio"></p>
+    <p class="stats"><b id="profileCount"></b><span data-ja="2026年12月時点">Dec 2026</span></p>
+   </div>
+   <div class="profileActions"><button type="button" id="flipBack" data-ja="戻る">Back</button><a class="visit" id="profileLink" target="_blank" rel="noopener noreferrer"></a></div>
+  </div>
+ </div>
+</section>
 </main>
 <dialog id="details" aria-labelledby="name"><div class="toolbar"><button id="return"></button><button class="lang" lang="ja">日本語</button></div><article></article></dialog>
 <dialog id="viewer" aria-labelledby="caption"><button id="close" autofocus>×</button><img alt=""><p id="caption"></p></dialog>

@@ -908,7 +908,138 @@ header nav a[aria-current=page] .charm{transform:translateY(-1px) scale(1.055)}
 @keyframes coinHello{0%,100%{translate:0 0}50%{translate:0 -6px}}
 
 /* The Back control receives focus even when the dialog opens from a shared link. */
-#details #return{border-radius:22px;-webkit-tap-highlight-color:transparent}
+#details #return{appearance:none;-webkit-appearance:none;border:0;border-radius:22px;box-shadow:none;-webkit-tap-highlight-color:transparent}
+header :is(a,button),#contact :is(a,button),#photos :is(a,button){-webkit-tap-highlight-color:transparent}
+header :is(a,button):active,#contact :is(a,button):active,#photos :is(a,button):active{opacity:.8}
 #details #return:focus{outline:none}
 #details #return:active{background:var(--wash)}
 #details.keyboardNav #return:focus{outline:2px solid var(--blue);outline-offset:2px}
+
+/* Contact card. Keep the profile picker available on either face. */
+main>#contact{grid-template-columns:minmax(0,37fr) minmax(0,55fr);gap:8%}
+#contact .connect{min-width:0}
+.channels{display:grid;gap:12px}
+.channels button{min-height:68px;display:grid;grid-template-columns:auto 1fr auto;justify-items:start;gap:3px 15px;padding:10px 18px 10px 10px;text-align:left;background:var(--sheet);border:1px solid var(--edge);border-radius:22px;box-shadow:var(--edge-light)}
+.channels button img,.identity img{border-radius:50%;object-fit:cover;box-shadow:0 1px 5px var(--shadow);border:2px solid var(--edge)}
+.channels button img{width:54px;height:54px;grid-row:1/3}
+.channels button span{grid-area:1/2;align-self:end;font-size:18px}
+.channels button small{grid-area:2/2;align-self:start;font-size:14px;font-weight:650;color:var(--dim)}
+.channels button:after{content:'';grid-area:1/3/3/4;width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);color:var(--blue)}
+.channels button[aria-pressed=true]{border-color:var(--blue);color:var(--blue);background:var(--wash)}
+#contact .business{width:100%;min-height:305px;max-width:600px;justify-self:center}
+#contact .paper{width:100%;height:100%;gap:4px;padding:clamp(15px,2.3vw,32px);border-radius:27px}
+#contact .front .school{font-size:15px;font-weight:650;margin-top:10px}
+#contact .back{align-items:stretch;justify-content:space-between;text-align:left;color:#493054;background:linear-gradient(146deg,#ffedf7ed 8%,#fffeff 45%,#e8dffc 88%);overflow:hidden}
+#contact .back:before{content:'';pointer-events:none;position:absolute;right:-7%;top:-23%;height:68%;aspect-ratio:1;background:radial-gradient(circle at 28% 66%,#fff 0%,#fff3 21%,#fda8da42 55%,#c6aff887 83%);border-radius:50%;box-shadow:0 0 10px #fef9,inset 2px -5px 12px #ffffffa1}
+#profileCard[data-network=linkedin] .back:before{background:radial-gradient(circle at 25% 65%,white,#a8e0ffab 54%,#a59fe375)}
+#profileCard[data-network=github] .back:before{background:radial-gradient(circle at 25% 65%,white,#c0aff580 54%,#a59fe375)}
+.profileInfo{display:grid;gap:11px;position:relative}
+.identity,.stats,.profileActions{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.identity img{width:clamp(56px,6vw,83px);height:auto;aspect-ratio:1}
+#networkName{font-weight:780;font-size:15px;color:#78568f}
+#profileName{font-size:clamp(21px,2.2vw,32px);margin:0;line-height:1.25}
+#profileBio,#contact .stats{font-size:16px;line-height:1.4;color:#50375d}
+#contact .stats{font-size:14px;gap:11px}
+.stats span{font-size:13px;color:#714e7f}
+.profileActions{justify-content:space-between;flex-wrap:nowrap;gap:6px}
+.profileActions :is(a,button){font-size:15px;min-height:44px}
+.profileActions button{padding-inline:8px;color:#593975}
+.visit{background:linear-gradient(130deg,#974b86,#684592);border-radius:25px;padding:5px 16px;color:white;box-shadow:inset 0 1px 2px #fff8,0 6px 12px #6d397b2b}
+.profileActions :focus-visible{outline-color:#50205d}
+@media(max-width:950px){
+ main>#contact{grid-template-columns:36% 59%;gap:5%}
+ .channels button{padding-right:10px;column-gap:7px}
+ .channels button img{width:42px;height:42px}
+}
+@media(max-width:750px) and (min-height:531px){
+ main>#contact{display:flex;gap:0;align-items:center;justify-content:safe center;padding:9px 0}
+ #contact .connect,#contact .business{width:min(100%,460px);max-width:none}
+ #contact .business{margin-top:18px;min-height:288px}
+ .channels{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .channels button{display:flex;flex-direction:column;padding:10px 2px;gap:5px;border-radius:18px}
+ .channels button span{font-size:14px;align-self:center}
+ .channels button small,.channels button:after{display:none}
+ #contact .chapterLogo{margin:0 auto 14px}
+}
+@media(max-width:375px),(max-height:650px){
+ #contact .business{min-height:249px}
+ #contact .paper{padding:13px 15px;gap:4px}
+ #profileBio{font-size:14px}
+ .profileInfo{gap:7px}
+ #contact .stats{font-size:13px}
+ .identity img{width:49px}
+ #profileName{font-size:19px}
+ .profileActions :is(a,button){font-size:14px}
+ #contact .front .school{font-size:13px}
+}
+@media(max-height:530px) and (min-width:480px){
+ main>#contact{display:grid;grid-template-columns:30% 67%;gap:3%;padding:3px}
+ #contact .chapterLogo{display:none}
+ .channels{gap:7px}
+ .channels button{display:flex;justify-content:flex-start;padding:6px;gap:5px;min-height:50px}
+ .channels button img{width:31px;height:31px}
+ .channels button span{font-size:13px;align-self:center}
+ .channels button small,.channels button:after{display:none}
+ #contact .business{height:min(90%,258px);min-height:min(224px,100%);aspect-ratio:auto;max-width:450px}
+ #contact .paper{padding:10px 14px}
+ .profileInfo{gap:4px}
+ #profileBio{font-size:13px;line-height:1.25}
+ #contact .stats{font-size:13px}
+ .identity img{width:42px}
+ #networkName{font-size:12px}
+ #profileName{font-size:18px}
+}
+
+/* Real photographs on the two sides of the album. */
+.photoStory{min-width:0}
+.albumSwitcher{display:flex;align-items:center;gap:3px;padding:3px;border-radius:28px;width:max-content;max-width:100%;background:var(--sheet);border:1px solid var(--edge);box-shadow:var(--edge-light)}
+.albumSwitcher a{border-radius:25px;min-height:40px;padding:5px 14px;font-size:15px;white-space:nowrap}
+.albumSwitcher [aria-current=page]{background:var(--blue);color:var(--paper)}
+#personalNote h3{font:700 clamp(45px,5.5vw,90px)/1.1 Caveat,cursive;color:var(--blue);margin:24px 0 12px}
+#personalNote strong{display:block;margin-top:16px;color:var(--blue)}
+#concert{display:grid;grid-template-columns:1fr 1fr;align-items:center;justify-content:center;gap:0;width:100%;max-width:min(640px,95dvh);justify-self:center;align-self:center}
+.snapshot{display:grid;grid-template-columns:minmax(0,1fr);padding:9px 9px 12px;border-radius:20px;background:linear-gradient(139deg,#fff,#fef2fa 50%,#f4ebff);box-shadow:0 12px 21px #4f1e6540,inset 0 -2px 2px #ac8bc855;border:1px solid white;transform:translateY(-7%) rotate(-6deg);transition:transform .35s}
+.snapshot+.snapshot{transform:translateY(9%) rotate(6deg)}
+.snapshot img{display:block;width:100%;height:auto;aspect-ratio:3/4;border-radius:12px}
+.snapshot span{font:680 clamp(20px,2.1vw,34px)/1.05 Caveat,cursive;color:#704282}
+:lang(ja) .snapshot span{font:700 15px/1.2 var(--font)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .snapshot:hover{transform:rotate(0) scale(1.06);z-index:2}
+}
+@media(max-width:750px) and (min-height:531px){
+ #photos .photoStory{width:100%}
+ #photos .chapterLogo{float:left;margin:0 12px 4px 0}
+ #photos .photoStory :is(#legend,#personalNote){clear:both}
+ #photos .gallery{width:min(83%,calc(84dvh - 324px),410px);margin-top:min(12dvh,75px)}
+ #photos .deckControls{margin-top:12px}
+ #personalNote h3{margin:14px 0 5px}
+ #personalNote p{font-size:16px}
+ #personalNote strong{margin-top:7px;font-size:15px}
+ #concert{width:min(93%,72dvh,500px);margin:54px auto 38px}
+ .snapshot{padding:6px 6px 9px;gap:6px;border-radius:14px}
+ .snapshot img{border-radius:9px}
+}
+@media(max-width:750px) and (max-height:720px) and (min-height:531px){
+ #photos .gallery{width:min(74%,calc(72dvh - 246px));margin-top:7dvh}
+ #concert{width:min(89%,calc(100dvh - 285px));margin:36px auto 30px}
+ #personalNote h3{font-size:36px;margin-top:6px}
+ #personalNote p{font-size:15px;line-height:1.4}
+ #photos .deckControls{margin-top:4px}
+ #photos #legend p{font-size:14px;line-height:1.3}
+ #photos #legend strong{font-size:14px;margin-top:4px}
+ #photos .slide span{display:none}
+ #photos #legend h3{font-size:23px;line-height:1;margin:7px 0}
+ #photos .albumSwitcher a{font-size:14px;padding-inline:10px}
+}
+@media(max-height:530px) and (min-width:480px){
+ #photos .chapterLogo{display:none}
+ #personalNote h3{font-size:29px;margin:6px 0}
+ #personalNote p,#personalNote strong{font-size:14px;line-height:1.3;margin-top:4px}
+ .snapshot{padding:4px;gap:2px;border-radius:12px}
+ .snapshot img{border-radius:8px}
+ .snapshot span,:lang(ja) .snapshot span{display:none}
+ #concert{width:min(100%,72dvh)}
+ .albumSwitcher a{font-size:13px;padding-inline:10px;min-height:36px}
+ #photos #legend p{font-size:13px}
+ #photos #legend h3{display:block}
+}

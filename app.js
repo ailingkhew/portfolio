@@ -5,8 +5,9 @@ const save=(k,v)=>{try{localStorage.setItem('khew.portfolio.'+k,v)}catch{}}
 let ja=get('lang')==='ja'?1:0, category=0, selected=-1, fromMachine=false,opener,album=[],busy=false,animate
 const t=(en,jp)=>ja?jp:en
 const openArrow='<svg class="openArrow" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg>'
-for(const link of document.querySelectorAll('#about a[target="_blank"], #contact a[target="_blank"]'))link.insertAdjacentHTML('beforeend',openArrow)
+for(const link of document.querySelectorAll('#about a[target="_blank"]'))link.insertAdjacentHTML('beforeend',openArrow)
 const links=(url,label)=>'<a class="line" target="_blank" rel="noopener" href="'+url+'">'+label+openArrow+'</a>'
+let profileKey=''
 let chapter=0,paid=false,paying=false,featured=1
 const earned=new Set()
 try{
@@ -125,6 +126,7 @@ function translate(){
  for(const [el,label] of [[theme,t('Dark theme','ダークテーマ')],[$('#close'),t('Close image','画像を閉じる')],[$('#portrait'),t('Enlarge portrait of Khew Ai Ling','きゅう　あい　りんの写真を拡大')],[lever,t('Turn handle to open a project','ハンドルを回してプロジェクトを表示')],[$('nav'),t('Portfolio navigation','サイト内案内')]])el.setAttribute('aria-label',label)
  list()
  refreshGallery()
+ paintProfile();changeAlbum(location.hash==='#photos/outside')
  renderActivities();updateProgress();coinState();if(busy)refreshMotionLabel()
  if(modal.open)detail()
 }
@@ -312,9 +314,84 @@ function captionPhoto(){
  $('#legend').innerHTML='<h3>'+work[ja][featured].name+'</h3><p>'+r[2]+'</p><strong>'+r[3]+'</strong>'
 }
 $('#expand').onclick=()=>{const r=records().find(entry=>entry[0]===featured);view(r[4],r[5])}
-$('#flip').onclick=e=>{
- const b=e.currentTarget
- b.setAttribute('aria-pressed',b.classList.toggle('flipped'))
+// Profile snapshots are local so opening a preview never contacts a social platform.
+function paintProfile(){
+ const card=$('#profileCard'),front=$('#flip'),back=$('#profileBack')
+ const active=Boolean(profileKey)
+ card.classList.toggle('flipped',active)
+ front.inert=active
+ back.inert=!active
+ front.setAttribute('aria-hidden',String(active))
+ back.setAttribute('aria-hidden',String(!active))
+ const controls=$$('.channels button')
+ for(const button of controls)button.setAttribute('aria-pressed',String(button.dataset.profile===profileKey))
+ const picker=$('.channels')
+ picker.setAttribute('aria-label',t(picker.dataset.enLabel,picker.dataset.jpLabel))
+ if(!active)return
+ const chosen=controls.find(b=>b.dataset.profile===profileKey)
+ const platform=chosen.querySelector('span').textContent
+ const [url,bio,count]={
+  linkedin:['https://www.linkedin.com/in/khew-ai-ling-b094833b4/',
+   t('Mechanical engineering, applied AI and semiconductor thin films in Japan.','日本で機械工学を学び、応用AIと半導体薄膜の研究に取り組んでいます。'),
+   t('1,018 followers','フォロワー1,018人')],
+  github:['https://github.com/ailingkhew',
+   t('The source code behind this bilingual portfolio and its capsule machine.','この日英ポートフォリオとカプセルトイのソースコードを公開しています。'),
+   t('1 public repository','公開リポジトリ1件')],
+  instagram:['https://www.instagram.com/q.eirene/',
+   t('From Malaysia to Japan. I’m an aespa fan and a first-cohort Sajuping ambassador.','マレーシアから日本へ。aespaが好きです。サジュピン第1期アンバサダー。'),
+   t('806 followers','フォロワー806人')]
+ }[profileKey]
+ card.dataset.network=profileKey
+ $('#profilePhoto').src=chosen.querySelector('img').src
+ $('#networkName').textContent=platform
+ $('#profileName').textContent=chosen.querySelector('small').textContent
+ $('#profileBio').textContent=bio
+ $('#profileCount').textContent=count
+ const go=$('#profileLink')
+ go.href=url
+ go.innerHTML=t('Open '+platform,platform+'を開く')+openArrow
+}
+function chooseProfile(key){
+ const switched=profileKey&&key&&profileKey!==key
+ profileKey=key
+ paintProfile()
+ if(switched&&!reduced.matches) $('.profileInfo').animate([{opacity:.35,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:200})
+}
+for(const btn of $$('.channels button')){
+ btn.onclick=()=>chooseProfile(btn.dataset.profile)
+}
+$('#flip').onclick=()=>{chooseProfile('linkedin');$('#profileLink').focus({preventScroll:true})}
+$('#flipBack').onclick=()=>{
+ const source=$('.channels [aria-pressed="true"]')
+ chooseProfile('')
+ source?.focus({preventScroll:true})
+}
+$('#contact').addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&profileKey){e.preventDefault();$('#flipBack').click()}
+})
+function changeAlbum(outside){
+ $('#photos').classList.toggle('outside',outside)
+ $('#personalNote').hidden=$('#concert').hidden=!outside
+ $('#legend').hidden=$('#expand').hidden=$('.gallery').hidden=outside
+ $('.albumSwitcher').setAttribute('aria-label',t('Photo albums','アルバム'))
+ for(const link of $$('.albumSwitcher a')){
+  if(link.hash===(outside?'#photos/outside':'#photos'))link.setAttribute('aria-current','page')
+  else link.removeAttribute('aria-current')
+ }
+ for(const shot of $$('.snapshot')){
+  const caption=t(shot.dataset.enLabel,shot.dataset.jaLabel)
+  shot.setAttribute('aria-label',caption)
+  shot.querySelector('img').alt=caption
+ }
+}
+for(const shot of $$('.snapshot')){
+ shot.onclick=()=>{
+  const image=shot.querySelector('img')
+  $('#viewer img').src=image.src
+  $('#viewer img').alt=image.alt
+  $('#caption').textContent=image.alt
+  viewer.showModal()
+ }
 }
 function updateProgress(){
  const total=work[ja].length
