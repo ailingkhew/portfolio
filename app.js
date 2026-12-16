@@ -4,7 +4,9 @@ const get=k=>{try{return localStorage.getItem('khew.portfolio.'+k)}catch{}}
 const save=(k,v)=>{try{localStorage.setItem('khew.portfolio.'+k,v)}catch{}}
 let ja=get('lang')==='ja'?1:0, category=0, selected=-1, fromMachine=false,opener,album=[],busy=false,animate
 const t=(en,jp)=>ja?jp:en
-const links=(url,label)=>'<a class="line" target="_blank" rel="noopener" href="'+url+'">'+label+' ↗</a>'
+const openArrow='<svg class="openArrow" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg>'
+for(const link of document.querySelectorAll('#about a[target="_blank"], #contact a[target="_blank"]'))link.insertAdjacentHTML('beforeend',openArrow)
+const links=(url,label)=>'<a class="line" target="_blank" rel="noopener" href="'+url+'">'+label+openArrow+'</a>'
 let chapter=0,paid=false,paying=false,featured=1
 const earned=new Set()
 try{
@@ -22,7 +24,7 @@ function records(){
  [6,3,t('When does translating a scan introduce unsupported detail?','スキャン画像の変換で根拠のない構造が生じる条件を検討。'),'Pix2Pix · Conditional GAN'],
  [7,3,t('My project paired food detection with calorie estimation.','食品検出とカロリー推定を組み合わせました。'),'YOLO · VGG16'],
  [8,3,t('I study solution-based electrodeposition of gallium oxide.','溶液からの電析で酸化ガリウム薄膜を作製する研究です。'),t('Materials research','材料研究')],
- [5,1,t('A family app concept for spotting how a suspicious message tries to influence a decision.','不審なメッセージがどんな行動を促しているかを家族で確認するアプリの構想。'),t('Concept · Scam prevention','構想 · 詐欺被害の防止')]
+ [5,1,t('A family app concept for spotting how a suspicious message tries to influence a decision.','不審なメッセージがどんな行動を促しているかを家族で確認するアプリの構想。'),t('Semifinalist · Tongali Business Plan Contest 2026','Tongaliビジネスプランコンテスト2026 準決勝進出'),null,null,'https://tongali.net/biz-contest2026/',t('Contest overview','大会概要')]
  ]}
 const photo=(file,alt)=>'<img class="'+(file==='impact-kyoto'?'poster':'')+'" src="assets/'+file+'.webp" alt="'+alt+'">'
 function list(){
@@ -35,8 +37,7 @@ function list(){
   const intro=id===1?t('Ask about a company decision and check the original record before sharing an answer.','回答の根拠を原文で確認し、担当者が承認してから共有する社内知識台帳。'):summary
   const b=document.createElement('button')
   b.dataset.id=id;b.className='cabinetItem';b.classList.toggle('seen',earned.has(id))
-  const arrow='<i aria-hidden="true">↗</i>'
-  b.innerHTML='<div class="shelf"><em>'+String(records().findIndex(r=>r[0]===id)+1).padStart(2,'0')+'</em><img alt="" src="'+figures[id]+'"><i aria-hidden="true">✓</i></div><strong>'+name+arrow+'</strong><span>'+intro+'</span><small>'+result+'</small>'
+  b.innerHTML='<div class="shelf"><em>'+String(records().findIndex(r=>r[0]===id)+1).padStart(2,'0')+'</em><img alt="" src="'+figures[id]+'"><i aria-hidden="true">✓</i></div><strong>'+name+openArrow+'</strong><span>'+intro+'</span><small>'+result+'</small>'
   $('#grid').append(b)
  }
 }
@@ -70,7 +71,7 @@ function detail(){
  }
  if(p.role)details+='<h3>'+t('My contribution','私の担当')+'</h3><p>'+p.role+'</p>'
  if(id===6)details+='<h3>'+t('My contribution','私の担当')+'</h3><p>'+t('I compared Pix2Pix, U-Net and PatchGAN using SPring-8 scans collected by my lab.','研究室がSPring-8で測定した画像でPix2Pix、U-Net、PatchGANを比較しました。')+'</p>'
- if(id===3)details+='<h3 class="meta">'+result+'</h3>'
+ if(id===3||id===5)details+='<h3 class="meta">'+result+'</h3>'
  details+='<h3>'+t('Project','概要')+'</h3><p>'+p.description+'</p>'
  if(id===5)details+='<h3>'+t('Project stage','開発段階')+'</h3><p>'+t('The proposal uses example risk scores. It reports no measured detection accuracy.','企画段階のアプリです。企画書のリスクスコアは例示で、判定精度の実測値ではありません。')+'</p>'
  if(file)details+='<h3>'+t('Team result','チームの成果')+'</h3><p>'+result+'</p>'
@@ -81,7 +82,7 @@ function detail(){
  if(fromMachine)details+='<a href="#projects" id="jump" class="line">'+t('View all projects →','プロジェクト一覧 →')+'</a>'
  details+='</div>'
  if(!file)details+='<img class="keepsake" alt="" src="'+figures[id]+'">'
- if(file)details+='<button class="evidence">'+photo(file,alt)+t('View full image ↗','画像を拡大 ↗')+'</button>'
+ if(file)details+='<button class="evidence">'+photo(file,alt)+t('View full image','画像を拡大')+openArrow+'</button>'
  $('article').innerHTML=details
  if(file)$('.evidence').onclick=()=>view(file,alt)
  if(fromMachine)$('#jump').onclick=()=>modal.close('projects')
@@ -93,11 +94,17 @@ function openProject(id,source,machine=false){
  updateProgress();selected=id;fromMachine=machine;opener=source;detail()
  modal.classList.toggle('unboxed',fromMachine);modal.returnValue='';if(!modal.open)modal.showModal();modal.scrollTop=0;$('#return').focus({preventScroll:true})
 }
+// Keep dialog focus for screen readers. Only a keyboard action requests a visible ring.
+document.addEventListener('pointerdown',()=>modal.classList.remove('keyboardNav'),true)
+document.addEventListener('keydown',e=>{
+ if(!e.metaKey&&!e.ctrlKey&&!e.altKey)modal.classList.add('keyboardNav')
+},true)
 $('#return').onclick=()=>modal.close()
 modal.onclose=()=>{
  if(modal.open)return
  const target=modal.returnValue==='projects'?$('#projects'):opener?.dataset.activity?$('[data-activity="'+selected+'"]'):fromMachine||opener?.classList.contains('slide')?opener:$('[data-id="'+selected+'"]')
- target?.focus({preventScroll:true})
+ // A queued close event must not steal focus from a newly selected project.
+ if(document.activeElement===document.body||document.activeElement===opener||modal.contains(document.activeElement))target?.focus({preventScroll:true})
  selected=-1
 }
 for(const d of [modal,viewer])d.addEventListener('click',e=>{
@@ -242,7 +249,7 @@ function refreshGallery(){
  }
  for(const win of deck.children){
   const i=Number(win.dataset.key),r=records().find(e=>e[0]===i)
-  win.innerHTML='<span><i></i>'+({1:'STAPS 2026',4:'iCAN 2025',2:'Impact Kyoto 2026'})[i]+'<b>↗</b></span>'+photo(r[4],r[5])
+  win.innerHTML='<span><i></i>'+({1:'STAPS 2026',4:'iCAN 2025',2:'Impact Kyoto 2026'})[i]+'<b>'+openArrow+'</b></span>'+photo(r[4],r[5])
   win.setAttribute('aria-label',work[ja][i].name+' · '+r[5])
  }
  $('#prevPhoto').setAttribute('aria-label',t('Previous image','前の画像'))
@@ -285,7 +292,7 @@ function renderActivities(){
  $('#chapters').innerHTML=rows.map(([title,items],i)=>'<button aria-controls="log" data-chapter="'+i+'" aria-pressed="'+(chapter===i)+'"><span>'+title+'</span><small>'+String(items.length).padStart(2,'0')+'</small></button>').join('')
  const [title,items]=rows[chapter]
  $('#log').innerHTML='<h3>'+title+'</h3>'+items.map(([when,what,copy,source,label])=>{
-  const go=typeof source==='number'?'<button class="line" data-activity="'+source+'">'+work[ja][source].name+' ↗</button>':source?links(source,label):''
+  const go=typeof source==='number'?'<button class="line" data-activity="'+source+'">'+work[ja][source].name+openArrow+'</button>':source?links(source,label):''
   return '<div class="milestone"><small>'+when+'</small><div><h4>'+what+'</h4><p>'+copy+'</p>'+go+'</div></div>'
  }).join('')
 }
@@ -310,8 +317,11 @@ $('#flip').onclick=e=>{
  b.setAttribute('aria-pressed',b.classList.toggle('flipped'))
 }
 function updateProgress(){
- const msg=earned.size+' / 9 '+t('collected','収集済み')
- $('#collected').textContent=msg;$('#progress').textContent=msg+' →'
+ const total=work[ja].length
+ $('#collected').textContent=earned.size
+  ? t('Viewed '+earned.size+' of '+total,'閲覧済み '+earned.size+' / '+total)
+  : t('Open any project. No coin needed.','コインなしで、どの作品も見られます。')
+ $('#progress').textContent=t('Skip to projects →','ガチャをスキップして作品へ →')
  $('#postcard').hidden=!earned.size
  $$('[data-id]').forEach(b=>b.classList.toggle('seen',earned.has(+b.dataset.id)))
 }
@@ -388,7 +398,7 @@ $('#postcard').onclick=async()=>{
   }else{c.fillStyle='#b88fc1';c.font='42px Nunito';c.fillText('0'+(i+1),x,y+120)}
   c.font='bold 22px Nunito';c.fillStyle='#453354';c.fillText(work[ja][id].name,x,y+226,322)
  }
- c.fillText(t('Capsule collection','カプセルコレクション')+'     /     '+$('#collected').textContent,600,1010)
+ c.fillText(t('Capsule collection','カプセルコレクション')+'     /     '+earned.size+' / '+work[ja].length,600,1010)
  const a=document.createElement('a');a.download='Khew-Ai-Ling-Collection.png';a.href=canvas.toDataURL();a.click()
 }
 const exhibit=$('#photos')

@@ -42,6 +42,7 @@ function chapters(){
  [bi("English tutor","英語学習支援"),bi("Eiken preparation","英検対策"),bi("I tutored middle and high school students who went on to pass Eiken Grade 2 and Pre-1 exams.","中高生の英語学習を支援し、担当した生徒たちが英検2級・準1級に合格しました。")]
  ]],
  [bi("Achievements","受賞・修了・資格"),[
+ [bi("Semifinalist · May 2026","準決勝進出 · 2026年5月"),bi("Tongali Business Plan Contest 2026","Tongaliビジネスプランコンテスト2026"),bi("I reached the semifinals with Aletheia, an app concept that helps families spot signs of a scam in messages, images and voice notes.","メッセージや画像、音声に潜む詐欺の兆候を家族で確認できるアプリ「Aletheia」を提案し、準決勝に進出しました。"),5],
  [bi("Course completed","集中講義修了"),bi("Large Language Models 1","大規模言語モデル1"),bi("I completed this intensive course offered by the Matsuo-Iwasawa Laboratory at the University of Tokyo.","東京大学の松尾・岩澤研究室が主宰する集中講義「大規模言語モデル1」を修了しました。"),"https://weblab.t.u-tokyo.ac.jp/lecture/course-list/large-language-model/",bi("Course overview","講座概要")],
  [bi("Top 10 finalist","トップ10ファイナリスト"),bi("Kanji AI (幹事AI) · Gemini in Chrome","幹事AI · Gemini in Chrome"),bi("I presented Kanji AI at Google Japan’s Shibuya office. It helps organizers choose a venue for guests with long commutes or early last trains.","Google Japanの渋谷オフィスで「幹事AI」を発表しました。移動時間が最も長い人や終電が早い人に配慮し、幹事の会場選びを支援します。"),"https://lnkd.in/p/gY5ApZKH",bi("My LinkedIn post","LinkedInの投稿")],
  ["2025","TOEIC",bi("Score of 955.","955点を取得。")],

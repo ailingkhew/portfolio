@@ -242,7 +242,12 @@ nav{gap:clamp(12px,2.5vw,55px)}nav a{gap:5px;font-size:16px}
 .shelf em,.shelf i{position:absolute;top:15px;left:16px;font:14px monospace;color:var(--blue)}
 .shelf i{visibility:hidden;left:auto;right:16px}.seen .shelf i{visibility:visible}
 .cabinetItem strong,.cabinetItem span,.cabinetItem small{margin-inline:8px}
-.cabinetItem strong{font-size:23px;line-height:1.22;letter-spacing:-.025em}.cabinetItem strong i{float:right;color:var(--blue);font:19px sans-serif}
+.cabinetItem strong{font-size:23px;line-height:1.22;letter-spacing:-.025em}
+.openArrow{flex:none;vertical-align:-.11em;width:.9em;height:.9em;pointer-events:none}
+.cabinetItem strong{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
+.cabinetItem strong .openArrow{color:var(--blue);margin-top:.15em}
+.evidence .openArrow{margin-inline-start:5px}
+#details,#grid{-webkit-tap-highlight-color:transparent}
 .cabinetItem span{color:var(--dim);font-size:16px;font-weight:600;line-height:1.48}
 .cabinetItem small{color:var(--blue);margin-top:auto;padding-top:3px;font-size:14px}
 .keepsake{width:36%;max-width:340px;align-self:center;filter:drop-shadow(0 18px 20px var(--shadow))}
@@ -822,7 +827,7 @@ header nav a[aria-current=page] .charm{transform:translateY(-1px) scale(1.055)}
 #home .intro h1{margin-top:6px}
 #contact .actions{gap:8px 20px;display:grid;grid-template-columns:max-content max-content;align-items:center;justify-items:start}
 #contact .sns{gap:7px}
-#contact .sns svg{width:19px;height:19px;color:var(--blue)}
+#contact .sns svg:first-child{width:19px;height:19px;color:var(--blue)}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
  #home #portrait:hover{transform:translateY(-4px) rotate(-3deg) scale(1.04)}
 }
@@ -901,3 +906,9 @@ header nav a[aria-current=page] .charm{transform:translateY(-1px) scale(1.055)}
  .tray:not(.paid) #coin:not(:active) .token svg{animation:coinHello 1.4s .8s ease-in-out 2}
 }
 @keyframes coinHello{0%,100%{translate:0 0}50%{translate:0 -6px}}
+
+/* The Back control receives focus even when the dialog opens from a shared link. */
+#details #return{border-radius:22px;-webkit-tap-highlight-color:transparent}
+#details #return:focus{outline:none}
+#details #return:active{background:var(--wash)}
+#details.keyboardNav #return:focus{outline:2px solid var(--blue);outline-offset:2px}

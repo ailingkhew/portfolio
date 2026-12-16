@@ -97,7 +97,7 @@ function adaptDetail(){
 }
 function itemTitle(node){
  const label=node.querySelector('h4,strong,h3,a')||node
- return label.textContent.trim().replace('↗','').slice(0,80)
+ return label.textContent.trim().slice(0,80)
 }
 function paginate(key,container,cols=1){
  const deck=decks[key],nodes=[...container.children].filter(n=>n.tagName!=='H3')
