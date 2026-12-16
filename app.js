@@ -331,7 +331,7 @@ function renderActivities(){
 $('#chapters').onclick=e=>{
  const button=e.target.closest('[data-chapter]');if(!button)return
  chapter=Number(button.dataset.chapter);renderActivities()
- const anchor=chapter===3?'#activities/community':chapter===5?'#activities/achievements':'#activities'
+ const anchor=({1:'#activities/hackathons',3:'#activities/community',5:'#activities/achievements'})[chapter]||'#activities'
  if(location.hash!==anchor)history.replaceState(null,'',anchor)
  $('#chapters [aria-pressed=true]').focus({preventScroll:true})
 }

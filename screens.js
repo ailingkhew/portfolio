@@ -177,9 +177,9 @@ function relayout(){
 }
 function go(focus=true){
  const match=/^#projects\/(tako|aletheia)$/.exec(location.hash)
- const activity=/^#activities\/(achievements|community)$/.exec(location.hash)
+ const activity=/^#activities\/(hackathons|achievements|community)$/.exec(location.hash)
  if(activity){
-   chapter=activity[1]==='community'?3:5
+   chapter=({hackathons:1,community:3,achievements:5})[activity[1]]
    position.activities=0
    renderActivities()
  }
