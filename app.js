@@ -240,11 +240,12 @@ window.addEventListener('load',()=>{
 
 // Both albums use the same stack and remember their place independently.
 function outsideRoute(){
- return /^#photos\/outside(?:\/(makeup|calligraphy|aespa))?$/.exec(location.hash)
+ return /^#photos\/outside(?:\/(makeup|calligraphy|dance|aespa))?$/.exec(location.hash)
 }
 function galleryCards(outside){
  if(outside){
   const date=t('Tokyo Dome · April 2026','東京ドーム · 2026年4月')
+  const dance=t('Dance','ダンス'),festival=t('KOSEN festival','高専祭')
   const brush=t('Calligraphy','書道'),japan=t('Japan','日本')
   const modeling=t('Makeup modeling','メイクモデル'),malaysia=t('Malaysia','マレーシア')
   return [
@@ -266,6 +267,12 @@ function galleryCards(outside){
    {file:'calligraphy-scroll',position:'54%',label:t('At the exhibition','書道展で'),title:brush,result:japan,
     alt:t('Standing on the right of a red hanging scroll at a calligraphy exhibition','書道展で赤い掛け軸の右側に立つ私'),
     text:t('From practice sheets on the floor to a hanging scroll on the wall.','書道展で、赤い掛け軸を挟んで記念撮影をしました。')},
+   {file:'dance-kosen',wide:true,label:t('On stage','ステージで'),title:dance,result:festival,
+    alt:t('Five dancers in burgundy shirts performing on the outdoor stage','えんじ色のTシャツを着た5人が屋外ステージで踊る様子'),
+    text:t('I love dancing. Here I am performing with my group at our KOSEN festival.','ダンスが好きで、高専祭では仲間と一緒にステージに立ちました。')},
+   {file:'dance-stage',wide:true,label:t('In step','息を合わせて'),title:dance,result:festival,
+    alt:t('Four dancers stepping together in front of a blue stage backdrop','青い背景の前でステップを合わせる4人'),
+    text:t('We wore matching burgundy T-shirts for the performance.','おそろいのえんじ色のTシャツで踊りました。')},
    {file:'aespa-stage',label:t('From my seat','客席から'),title:'aespa',result:date,
     alt:t('Holding my light stick inside Tokyo Dome','東京ドームの客席でペンライトを持つ私'),
     text:t('I’m an aespa fan. Here I am at Tokyo Dome, light stick in hand.','aespaが好きです。ペンライトを手に、東京ドームでライブを楽しみました。')},
@@ -300,7 +307,7 @@ function changeAlbum(outside,refresh=false,topic){
  }
  const slides=cards.map(card=>{
   const win=document.createElement('button')
-  win.className='slide'
+  win.className=card.wide?'slide wide':'slide'
   win.type='button'
   win.setAttribute('aria-haspopup','dialog')
   win.setAttribute('aria-label',card.title+' · '+card.alt)
