@@ -10,6 +10,7 @@ const links=(url,label)=>'<a class="line" target="_blank" rel="noopener" href="'
 let profileKey=''
 let chapter=0,paid=false,paying=false
 const albumPosition={work:0,outside:0}
+let currentHobby=outsideRoute()?.[1]||'kpop'
 const earned=new Set()
 try{
  const ids=JSON.parse(sessionStorage.getItem('khew.portfolio.collection')||'[]')
@@ -240,7 +241,8 @@ window.addEventListener('load',()=>{
 
 // Both albums use the same stack and remember their place independently.
 function outsideRoute(){
- return /^#photos\/outside(?:\/(makeup|calligraphy|dance|kpop|aespa))?$/.exec(location.hash)
+ const hash=location.hash==='#photos/outside/aespa'?'#photos/outside/kpop':location.hash
+ return /^#photos\/outside(?:\/(kpop|makeup|calligraphy|dance))?$/.exec(hash)
 }
 function galleryCards(outside){
  if(outside){
@@ -248,38 +250,46 @@ function galleryCards(outside){
   const dance=t('Dance','ダンス'),festival=t('KOSEN festival','高専祭')
   const brush=t('Calligraphy','書道'),japan=t('Japan','日本')
   const modeling=t('Makeup modeling','メイクモデル'),malaysia=t('Malaysia','マレーシア')
-  return [
-   {file:'makeup-studio',position:'46%',label:t('Behind the scenes','撮影の裏側'),title:modeling,result:malaysia,
-    alt:t('Holding a camera in the studio mirror, wearing a green scarf','緑のスカーフを巻いて、スタジオの鏡の前でカメラを構える私'),
-    text:t('A mirror selfie from the makeup chair, studio lights and all.','メイク台の鏡越しに、スタジオの照明も一緒に写してみました。')},
-   {file:'makeup-portrait',position:'34%',label:t('The finished look','メイクの仕上がり'),title:modeling,result:malaysia,
-    alt:t('Posing in white gloves with soft pink makeup','淡いピンクのメイクで、白い手袋を頬に添えた一枚'),
-    text:t('When I’m back home, I sometimes model for makeup artists.','マレーシアに帰ると、メイクモデルをすることもあります。')},
-   {file:'calligraphy-practice',position:'32%',label:t('Brush practice','筆の練習'),title:brush,result:malaysia,
-    alt:t('Writing with a brush on paper spread across the floor','床に広げた紙に筆で文字を書く私'),
-    text:t('I first picked up a brush in primary school and have practiced calligraphy ever since.','マレーシアで小学生の頃に習い始めた書道を、今も続けています。')},
-   {file:'calligraphy-display',position:'18%',label:t('On display','作品展示'),title:brush,result:malaysia,
-    alt:t('Pointing to a large sheet of calligraphy at a school display','学校の展示で大きな書の作品を指さす私'),
-    text:t('The piece I’m pointing to opens with “渭城朝雨浥輕塵”.','指さしている作品の書き出しは「渭城朝雨浥輕塵」です。')},
-   {file:'calligraphy-japan',position:'37%',label:t('Shodō','日本の書道'),title:brush,result:japan,
-    alt:t('Standing among mounted works of Japanese calligraphy','色とりどりの台紙に飾られた書道作品の前で'),
-    text:t('I also studied shodō, Japanese calligraphy, for three years.','日本の書道も3年間習いました。')},
-   {file:'calligraphy-scroll',position:'54%',label:t('At the exhibition','書道展で'),title:brush,result:japan,
-    alt:t('Standing on the right of a red hanging scroll at a calligraphy exhibition','書道展で赤い掛け軸の右側に立つ私'),
-    text:t('From practice sheets on the floor to a hanging scroll on the wall.','書道展で、赤い掛け軸を挟んで記念撮影をしました。')},
-   {file:'dance-kosen',wide:true,label:t('On stage','ステージで'),title:dance,result:festival,
-    alt:t('Five dancers in burgundy shirts performing on the outdoor stage','えんじ色のTシャツを着た5人が屋外ステージで踊る様子'),
-    text:t('I love dancing. Here I am performing with my group at our KOSEN festival.','ダンスが好きで、高専祭では仲間と一緒にステージに立ちました。')},
-   {file:'dance-stage',wide:true,label:t('In step','息を合わせて'),title:dance,result:festival,
-    alt:t('Four dancers stepping together in front of a blue stage backdrop','青い背景の前でステップを合わせる4人'),
-    text:t('We wore matching burgundy T-shirts for the performance.','おそろいのえんじ色のTシャツで踊りました。')},
-   {file:'aespa-stage',topic:'kpop',label:t('From my seat','客席から'),title:'KPOP',result:date,
-    alt:t('Holding my light stick inside Tokyo Dome','東京ドームの客席でペンライトを持つ私'),
-    text:t('I’m an aespa fan. Here I am at Tokyo Dome, light stick in hand.','aespaが好きです。ペンライトを手に、東京ドームでライブを楽しみました。')},
-   {file:'aespa-dome',topic:'kpop',label:t('Outside the dome','会場の前で'),title:'KPOP',result:date,
-    alt:t('Outside Tokyo Dome by the aespa tour sign','東京ドームのaespa公演の看板前で'),
-    text:t('Outside Tokyo Dome with my light stick and the aespa tour poster.','東京ドームの外で、aespaのツアーポスターを背景に撮った一枚です。')}
-  ]
+  return {
+   kpop:[
+    {file:'aespa-stage',label:t('From my seat','客席から'),title:'KPOP',result:date,
+     alt:t('Holding my light stick inside Tokyo Dome','東京ドームの客席でペンライトを持つ私'),
+     text:t('I’m an aespa fan. Here I am at Tokyo Dome, light stick in hand.','aespaが好きです。ペンライトを手に、東京ドームでライブを楽しみました。')},
+    {file:'aespa-dome',label:t('Outside the dome','会場の前で'),title:'KPOP',result:date,
+     alt:t('Outside Tokyo Dome by the aespa tour sign','東京ドームのaespa公演の看板前で'),
+     text:t('Outside Tokyo Dome with my light stick and the aespa tour poster.','東京ドームの外で、aespaのツアーポスターを背景に撮った一枚です。')}
+   ],
+   makeup:[
+    {file:'makeup-studio',position:'46%',label:t('Behind the scenes','撮影の裏側'),title:modeling,result:malaysia,
+     alt:t('Holding a camera in the studio mirror, wearing a green scarf','緑のスカーフを巻いて、スタジオの鏡の前でカメラを構える私'),
+     text:t('A mirror selfie from the makeup chair, studio lights and all.','メイク台の鏡越しに、スタジオの照明も一緒に写してみました。')},
+    {file:'makeup-portrait',position:'34%',label:t('The finished look','メイクの仕上がり'),title:modeling,result:malaysia,
+     alt:t('Posing in white gloves with soft pink makeup','淡いピンクのメイクで、白い手袋を頬に添えた一枚'),
+     text:t('When I’m back home, I sometimes model for makeup artists.','マレーシアに帰ると、メイクモデルをすることもあります。')}
+   ],
+   calligraphy:[
+    {file:'calligraphy-practice',position:'32%',label:t('Brush practice','筆の練習'),title:brush,result:malaysia,
+     alt:t('Writing with a brush on paper spread across the floor','床に広げた紙に筆で文字を書く私'),
+     text:t('I first picked up a brush in primary school and have practiced calligraphy ever since.','マレーシアで小学生の頃に習い始めた書道を、今も続けています。')},
+    {file:'calligraphy-display',position:'18%',label:t('On display','作品展示'),title:brush,result:malaysia,
+     alt:t('Pointing to a large sheet of calligraphy at a school display','学校の展示で大きな書の作品を指さす私'),
+     text:t('The piece I’m pointing to opens with “渭城朝雨浥輕塵”.','指さしている作品の書き出しは「渭城朝雨浥輕塵」です。')},
+    {file:'calligraphy-japan',position:'37%',label:t('Shodō','日本の書道'),title:brush,result:japan,
+     alt:t('Standing among mounted works of Japanese calligraphy','色とりどりの台紙に飾られた書道作品の前で'),
+     text:t('I also studied shodō, Japanese calligraphy, for three years.','日本の書道も3年間習いました。')},
+    {file:'calligraphy-scroll',position:'54%',label:t('At the exhibition','書道展で'),title:brush,result:japan,
+     alt:t('Standing on the right of a red hanging scroll at a calligraphy exhibition','書道展で赤い掛け軸の右側に立つ私'),
+     text:t('From practice sheets on the floor to a hanging scroll on the wall.','書道展で、赤い掛け軸を挟んで記念撮影をしました。')}
+   ],
+   dance:[
+    {file:'dance-kosen',wide:true,label:t('On stage','ステージで'),title:dance,result:festival,
+     alt:t('Five dancers in burgundy shirts performing on the outdoor stage','えんじ色のTシャツを着た5人が屋外ステージで踊る様子'),
+     text:t('I love dancing. Here I am performing with my group at our KOSEN festival.','ダンスが好きで、高専祭では仲間と一緒にステージに立ちました。')},
+    {file:'dance-stage',wide:true,label:t('In step','息を合わせて'),title:dance,result:festival,
+     alt:t('Four dancers stepping together in front of a blue stage backdrop','青い背景の前でステップを合わせる4人'),
+     text:t('We wore matching burgundy T-shirts for the performance.','おそろいのえんじ色のTシャツで踊りました。')}
+   ]
+  }[currentHobby]
  }
  return [[1,'STAPS 2026'],[4,'iCAN 2025'],[2,'Impact Kyoto 2026']].map(([id,label])=>{
   const [,,text,result,file,alt]=records().find(row=>row[0]===id)
@@ -289,6 +299,10 @@ function galleryCards(outside){
 function changeAlbum(outside,refresh=false,topic){
  const stack=$('.sleeves'),album=outside?'outside':'work'
  if(!refresh&&!topic&&stack.dataset.album===album)return
+ if(topic){
+  currentHobby=topic
+  albumPosition.outside=0
+ }
  stack.dataset.album=album
  $('#photos').classList.toggle('outside',outside)
  $('.albumSwitcher').setAttribute('aria-label',t('Photo albums','アルバム'))
@@ -300,11 +314,13 @@ function changeAlbum(outside,refresh=false,topic){
  const hobbies=$('.hobbies')
  hobbies.hidden=!outside
  hobbies.setAttribute('aria-label',t('Hobbies','趣味'))
- const topics=outside?cards.map(card=>card.topic||card.file.split('-')[0]):[]
- if(topic==='aespa')topic='kpop' // Keep previously shared concert links working.
- if(topic&&topics.includes(topic))albumPosition.outside=topics.indexOf(topic)
  if(outside)for(const button of hobbies.children){
-  button.onclick=()=>rotate(topics.indexOf(button.dataset.hobby)-albumPosition.outside)
+  button.setAttribute('aria-pressed',String(button.dataset.hobby===currentHobby))
+  button.onclick=()=>{
+   const next=button.dataset.hobby
+   history.replaceState(null,'','#photos/outside/'+next)
+   changeAlbum(true,false,next)
+  }
  }
  const slides=cards.map(card=>{
   const win=document.createElement('button')
@@ -330,11 +346,6 @@ function changeAlbum(outside,refresh=false,topic){
    win.tabIndex=i===active?0:-1
   })
   if(moveFocus)slides[active].focus({preventScroll:true})
-  if(outside){
-   const hobby=topics[active]
-   for(const button of hobbies.children)button.setAttribute('aria-pressed',String(button.dataset.hobby===hobby))
-   if(step&&location.hash!=='#photos/outside/'+hobby)history.replaceState(null,'','#photos/outside/'+hobby)
-  }
   const {title,text,result}=cards[active]
   $('#legend').innerHTML='<h3>'+title+'</h3><p>'+text+'</p><strong>'+result+'</strong>'
   $('#counter').innerHTML=cards.map((_,i)=>'<i class="'+(i===active?'current':'')+'"></i>').join('')
@@ -344,10 +355,6 @@ function changeAlbum(outside,refresh=false,topic){
  $('#nextPhoto').setAttribute('aria-label',t('Next image','次の画像'))
  $('#prevPhoto').onclick=()=>rotate(-1)
  $('#nextPhoto').onclick=()=>rotate(1)
- $('#expand').onclick=()=>{
-  const {file,alt}=cards[albumPosition[album]]
-  view(file,alt)
- }
  rotate(0)
 }
 const hero=$('#home')
