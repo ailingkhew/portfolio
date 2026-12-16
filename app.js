@@ -91,6 +91,7 @@ $('#projects').onclick=e=>{
 }
 function translate(){
  document.documentElement.lang=ja?'ja':'en'
+ for(const link of document.querySelectorAll('header nav a'))link.setAttribute('aria-label',t(link.dataset.label,link.dataset.labelJa))
  document.title=t('Khew Ai Ling · Portfolio','きゅう　あい　りん · ポートフォリオ')
  for(const [el,en] of translation)el.innerHTML=t(en,el.dataset.ja)
  for(const b of $$('.lang')){b.textContent=t('日本語','EN');b.lang=t('ja','en')}
