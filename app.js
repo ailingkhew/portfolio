@@ -407,7 +407,7 @@ function renderActivities(){
 $('#chapters').onclick=e=>{
  const button=e.target.closest('[data-chapter]');if(!button)return
  chapter=Number(button.dataset.chapter);renderActivities()
- const anchor=({1:'#activities/hackathons',3:'#activities/community',5:'#activities/achievements',6:'#activities/press'})[chapter]||'#activities'
+ const anchor=({0:'#activities/research',1:'#activities/hackathons',3:'#activities/community',5:'#activities/achievements',6:'#activities/press'})[chapter]||'#activities'
  if(location.hash!==anchor)history.replaceState(null,'',anchor)
  $('#chapters [aria-pressed=true]').focus({preventScroll:true})
 }

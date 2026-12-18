@@ -3,6 +3,11 @@ function chapters(){
  const bi=t
  return [
  [bi("Research achievements","研究業績"),[
+ [bi("Published abstract · First author","発表要旨掲載 · 筆頭著者"),
+  '<span lang="en">Near-neutral aqueous electrodeposition of Al–O thin films</span>',
+  '<span lang="en"><strong>Khew Ai Ling</strong>, Khoo Pei Loon, Katsutoshi Sakai, Masakazu Kobayashi, Izaki Masanobu</span><br>'+
+  bi("<cite>ICMEA 2026 Programme and Proceeding Book</cite>, p. 368.","ICMEA 2026 予稿集、368頁。"),
+  "https://www.icmeaconference.com/ICMEA_2026_Proceeding_Book.pdf?v=20261217#page=396",bi("Read abstract (PDF page 396)","要旨を読む（PDFの396ページ）")],
  [bi("Oral presentation · 2026.10.22","口頭発表 · 2026.10.22"),"ICMEA 2026",bi("I gave an oral presentation in Kocaeli, Türkiye, on near-neutral aqueous electrodeposition of Al–O thin films.","トルコ・コジャエリで「Near-neutral aqueous electrodeposition of Al–O thin films」を口頭発表しました。")],
  [bi("Oral presentation · 2026","口頭発表 · 2026"),"ICMSM 2026",bi("I gave an oral presentation at the 7th International Conference on Materials Science and Manufacturing.","第7回材料科学・製造国際会議（ICMSM 2026）で口頭発表を行いました。")],
  [bi("Undergraduate research","学部研究"),bi("Al–O thin films","Al–O薄膜"),bi("I formed Al–O films on FTO-coated substrates from a near-neutral solution. The composition, formation mechanism and electrical properties still need investigation.","中性付近の水溶液からFTO被覆基板上にAl–O薄膜を形成しました。組成や形成機構、電気特性は引き続き評価が必要です。")],
